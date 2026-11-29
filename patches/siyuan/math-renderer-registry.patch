@@ -37,7 +37,7 @@ index f6173c5..8139682 100644
       * 插件实例就绪后存储数据发生变化时运行，思源会等待返回的 Promise；
       * 未覆盖该方法时则重载整个插件。
 diff --git a/app/src/protyle/export/index.ts b/app/src/protyle/export/index.ts
-index f2d6877..e5e82ef 100644
+index f2d6877..b565e48 100644
 --- a/app/src/protyle/export/index.ts
 +++ b/app/src/protyle/export/index.ts
 @@ -10,6 +10,7 @@ import {confirmDialog} from "../../dialog/confirmDialog";
@@ -56,7 +56,7 @@ index f2d6877..e5e82ef 100644
 +    // 因此在主窗口把公式渲染为内联 SVG 后注入预览页。
 +    let bakedPreviewContent = "";
 +    try {
-+        const previewResponse = await new Promise<any>((resolve) => {
++        const previewResponse = await new Promise<APICallbackResponse<APIPOSTRoutes["/api/export/exportPreviewHTML"]["response"]>>((resolve) => {
 +            fetchPost("/api/export/exportPreviewHTML", {
 +                id,
 +                keepJSEmbed: true,
@@ -68,10 +68,10 @@ index f2d6877..e5e82ef 100644
 +                merge: localData.mergeSubdocs,
 +                mergeDocHeadingMode: localData.mergeDocHeadingMode,
 +                mergeContentHeadingMode: localData.mergeContentHeadingMode,
-+            }, (response: any) => resolve(response));
++            }, resolve);
 +        });
 +        if (previewResponse && previewResponse.code === 0 && previewResponse.data) {
-+            bakedPreviewContent = await bakeMathInHtml(previewResponse.data.content);
++            bakedPreviewContent = await bakeMathInHtml(previewResponse.data.content, previewResponse.data.attrs);
 +        }
 +    } catch (e) {
 +        console.warn("[export] prefetch preview content failed:", e);
@@ -94,7 +94,7 @@ index f2d6877..e5e82ef 100644
      }));
      let previewReady = Promise.resolve();
      let previewRevision = 0;
-+    const __bakedMathContent = ${JSON.stringify(bakedPreviewContent)};
++    const __bakedMathContent = ${toScriptLiteral(bakedPreviewContent)};
      const renderPreview = async (data) => {
 +        if (typeof __bakedMathContent === "string" && __bakedMathContent) {
 +            data = Object.assign({}, data, {content: __bakedMathContent});
@@ -108,7 +108,7 @@ index f2d6877..e5e82ef 100644
      } : {js: "", css: ""};
 +    // 数学公式应用内预烘焙（导出产物自包含，不依赖导出端脚本）
 +    if (data && data.data && typeof data.data.content === "string") {
-+        data.data.content = await bakeMathInHtml(data.data.content);
++        data.data.content = await bakeMathInHtml(data.data.content, data.data.attrs);
 +    }
      const html = `<!DOCTYPE html>
  <html lang="${window.siyuan.config.appearance.lang}" data-theme-mode="${isInMobile ? "light" : getThemeMode()}" data-light-theme="${window.siyuan.config.appearance.themeLight}" data-dark-theme="${window.siyuan.config.appearance.themeDark}">
@@ -198,7 +198,7 @@ index 1e274e0..24f9835 100644
          getMathRenderSecurity: () => ({trust: false, sanitize: false}),
          Lute: {UnEscapeHTMLStr: (value: string) => value},
 diff --git a/app/src/protyle/render/mathRender.ts b/app/src/protyle/render/mathRender.ts
-index 25df9fe..e492914 100644
+index 25df9fe..71bed5a 100644
 --- a/app/src/protyle/render/mathRender.ts
 +++ b/app/src/protyle/render/mathRender.ts
 @@ -1,13 +1,14 @@
@@ -217,7 +217,7 @@ index 25df9fe..e492914 100644
  
  const fitMathWidth = (mathElement: HTMLElement, blockElement: HTMLElement | false, isBlock: boolean) => {
      return new Promise<void>((resolve) => {
-@@ -32,124 +33,177 @@ export const mathRender = (element: Element, cdn = Constants.PROTYLE_CDN, maxWid
+@@ -32,124 +33,184 @@ export const mathRender = (element: Element, cdn = Constants.PROTYLE_CDN, maxWid
      if (mathElements.length === 0) {
          return;
      }
@@ -467,13 +467,20 @@ index 25df9fe..e492914 100644
 + * 在主窗口完成渲染并烘焙，产物自包含、不依赖导出端脚本。
 + * 渲染器由注册表决定（无注册器时即 KaTeX，行为与上游一致）。
 + */
-+export const bakeMathInHtml = async (html: string) => {
++export const bakeMathInHtml = async (html: string, documentAttrs?: Readonly<Record<string, string>> | null) => {
 +    if (!html || !html.includes('data-subtype="math"')) {
 +        return html;
 +    }
 +    try {
 +        const container = document.createElement("div");
 +        container.className = "protyle-wysiwyg";
++        // 插件从渲染根读取文档级选择；预览正文可能不含导出标题，不能从正文推断。
++        for (const name of ["custom-typstmath", "custom-katexmath"]) {
++            const value = documentAttrs?.[name];
++            if (typeof value === "string") {
++                container.setAttribute(name, value);
++            }
++        }
 +        container.innerHTML = html;
 +        const mathElements = Array.from(container.querySelectorAll('[data-subtype="math"]')) as HTMLElement[];
 +        if (mathElements.length === 0) {
@@ -625,6 +632,132 @@ index 02e7ff4..20ddca2 100644
      return async () => {
          await renderPDF("root");
          return {
+diff --git a/app/tests/pdfExportMathAttrs.test.js b/app/tests/pdfExportMathAttrs.test.js
+new file mode 100644
+index 0000000..8b27b15
+--- /dev/null
++++ b/app/tests/pdfExportMathAttrs.test.js
+@@ -0,0 +1,120 @@
++const assert = require("node:assert/strict");
++const {readFileSync} = require("node:fs");
++const path = require("node:path");
++const test = require("node:test");
++const ts = require("typescript");
++
++const read = file => readFileSync(path.join(__dirname, "../src/protyle", file), "utf8");
++const compile = source => ts.transpileModule(source.replace(/^export /gm, ""), {
++    compilerOptions: {target: ts.ScriptTarget.ES2021},
++}).outputText;
++const exportSource = read("export/index.ts");
++const renderSource = read("render/mathRender.ts");
++const formula = '<div data-subtype="math" data-content="sum_(i=1)^n i"><div spin="1"></div></div>';
++const typstSVG = '<svg class="typst-doc"><path d="M0 0L1 1" /></svg>';
++
++const createFixture = (attrs, typstFirst = false) => {
++    const rendered = [];
++    // Isolate the render root and shadow flattening from Chromium and the Typst WASM runtime.
++    // The fake renderer opts in/out via exactly the same root attributes as the plugin.
++    const document = {createElement(tag) {
++        if (tag !== "div") return {innerHTML: ""};
++        const rootAttrs = new Map();
++        let html, replacement;
++        const owner = {shadowRoot: null, replaceWith(wrapper) { replacement = `<span>${wrapper.innerHTML}</span>`; }};
++        return {
++            setAttribute: (name, value) => rootAttrs.set(name, value),
++            getAttribute: name => rootAttrs.get(name) ?? null,
++            getAttributeNames: () => [...rootAttrs.keys()].sort(),
++            querySelectorAll: () => [{firstElementChild: {firstElementChild: owner}}],
++            get innerHTML() { return replacement ? html.replace('<div spin="1"></div>', replacement) : html; },
++            set innerHTML(value) { html = value; },
++            owner,
++        };
++    }};
++    const mathRender = async root => {
++        await Promise.resolve(); // PDF must not serialize the export before the renderer completes.
++        const isOn = name => ![null, "0", "false"].includes(root.getAttribute(name));
++        const typst = !isOn("custom-katexmath") && (isOn("custom-typstmath") || typstFirst);
++        rendered.push({attrs: root.getAttributeNames(), typst});
++        if (typst) root.owner.shadowRoot = {innerHTML: typstSVG};
++    };
++    const window = {siyuan: {config: {appearance: {themeLight: "daylight"}, editor: {}, export: {addTitle: false}, system: {}},
++        storage: {pdf: {paged: true}}, languages: {_kernel: {16: "Untitled"}}}};
++    const Constants = {LOCAL_EXPORTPDF: "pdf", SIYUAN_VERSION: "test", NODE_ENV: "production"};
++    const bakeMathInHtml = new Function("document", "window", "Constants", "mathRender",
++        compile(renderSource.slice(renderSource.indexOf("export const bakeMathInHtml ="))) + ";return bakeMathInHtml;")(
++        document, window, Constants, mathRender);
++    const empty = () => "";
++    const deps = {
++        window, Constants, bakeMathInHtml,
++        getHostCapabilities: () => ({}), getIconScript: empty, getSnippetCSS: empty, getSnippetJS: empty,
++        getExportLanguages: () => "{}", setInlineStyle: empty, getCustomFontStyle: empty, getPluginStyle: empty,
++        getThemeMode: () => "light", replaceLocalPath: name => name, getAvailableExportPath: empty,
++        headingPageBreakControls: empty, normalizeHeadingPageBreakLevels: () => [], isInMobileApp: () => true,
++        ipcRenderer: {invoke: async () => 0},
++    };
++    const load = (source, name, extra = {}) => {
++        const symbols = {...deps, ...extra};
++        return new Function(...Object.keys(symbols), compile(read("export/scriptLiteral.ts") + "\n" + source) + `\nreturn ${name};`)(
++            ...Object.values(symbols));
++    };
++    const payload = () => ({code: 0, data: {content: formula, attrs, type: "NodeDocument"}});
++    return {
++        bakeMathInHtml, rendered,
++        async desktopPDF() {
++            let html;
++            const fetchPost = (url, data, complete) => {
++                if (url === "/api/export/exportPreviewHTML") {
++                    assert.equal(data.pdf, true);
++                    assert.equal(data.addTitle, false);
++                    complete(payload());
++                } else {
++                    assert.equal(url, "/api/export/exportTempContent");
++                    html = data.content;
++                }
++            };
++            const renderPDF = load(exportSource.slice(exportSource.indexOf("const renderPDF ="), exportSource.indexOf("const getExportPath =")),
++                "renderPDF", {fetchPost});
++            await renderPDF("exported-doc");
++            const literal = html.match(/const __bakedMathContent = (.*);/)[1];
++            return {content: JSON.parse(literal), literal};
++        },
++        async mobilePDF() {
++            const onExport = load(exportSource.slice(exportSource.indexOf("export const onExport =")), "onExport");
++            return onExport(payload(), undefined, "", {type: "pdf", id: "exported-doc"});
++        },
++    };
++};
++
++test("desktop PDF bakes Typst from response attrs even when there is no title in the export fragment", async () => {
++    const fixture = createFixture({"custom-typstmath": "1", title: "Unused", class: "not-the-render-root"});
++    const {content, literal} = await fixture.desktopPDF();
++    assert.deepEqual(fixture.rendered, [{attrs: ["custom-typstmath"], typst: true}]);
++    assert.ok(content.includes(typstSVG));
++    assert.ok(!literal.includes("<"), "baked HTML must be serialized as a script-safe literal");
++    assert.ok(!content.includes("custom-typstmath"), "export must not serialize the detached root's metadata");
++});
++
++test("desktop PDF honors the KaTeX override even in Typst-first mode", async () => {
++    const fixture = createFixture({"custom-typstmath": "1", "custom-katexmath": "1"}, true);
++    assert.equal((await fixture.desktopPDF()).content, formula);
++    assert.deepEqual(fixture.rendered, [{attrs: ["custom-katexmath", "custom-typstmath"], typst: false}]);
++});
++
++test("mobile PDF passes the same math attributes to the baker", async () => {
++    const fixture = createFixture({"custom-typstmath": "1"});
++    const html = await fixture.mobilePDF();
++    assert.deepEqual(fixture.rendered, [{attrs: ["custom-typstmath"], typst: true}]);
++    assert.ok(html.includes(typstSVG));
++});
++
++test("optional export attrs retain the default selection and preserve explicit false values", async () => {
++    const fixture = createFixture(null);
++    for (const attrs of [undefined, null, {"custom-typstmath": "false"}]) {
++        assert.equal(await fixture.bakeMathInHtml(formula, attrs), formula);
++    }
++    assert.deepEqual(fixture.rendered, [
++        {attrs: [], typst: false}, {attrs: [], typst: false}, {attrs: ["custom-typstmath"], typst: false},
++    ]);
++});
 diff --git a/app/tests/pdfHeadingPageBreaks.test.js b/app/tests/pdfHeadingPageBreaks.test.js
 index 626cf8e..908c9af 100644
 --- a/app/tests/pdfHeadingPageBreaks.test.js

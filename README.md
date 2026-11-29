@@ -4,7 +4,7 @@
 [![Windows build](https://github.com/LeonhardtHUST/siyuan-patch/actions/workflows/release-windows.yml/badge.svg)](https://github.com/LeonhardtHUST/siyuan-patch/actions/workflows/release-windows.yml)
 
 This repository publishes modified **Docker images** of [SiYuan Note](https://github.com/siyuan-note/siyuan)
-for server deployment (GHCR) and modified **Windows desktop installers** (x86_64 / ARM64) attached to the
+for server deployment (GHCR) and modified **Windows desktop installers** (currently x86_64) attached to the
 upstream-semantics GitHub Release.
 
 > 本仓库当前只产出两类东西：docker 镜像（`ghcr.io/leonhardthust/siyuan`）与 Windows 桌面端安装包。
@@ -31,7 +31,7 @@ Image tags follow this discipline (see [PATCHES.md](PATCHES.md) for details):
 > **Deployment compatibility:** the server-side `deploy-siyuan` workflow lives in a private config repository. Support for `-pN`, numeric ordering, and exact image-reference health checks was merged there first (`8f441e4`). Keep that order when migrating: config first, then the image-tag producer. Push checks validate the code; scheduled or manual runs build and deploy images separately.
 
 ```bash
-docker pull ghcr.io/leonhardthust/siyuan:v3.8.12-p6
+docker pull ghcr.io/leonhardthust/siyuan:v3.8.12-p7
 ```
 
 `latest` exists only as a moving alias. `deploy-siyuan` uses the full `vX.Y.Z-pN` tag and compares the running image reference as well as `/api/system/version` (which reports upstream `X.Y.Z`). See the [deployment compatibility and integration order](PATCHES.md#部署端兼容与合入顺序).
@@ -51,7 +51,7 @@ Windows 安装包随上游语义的 GitHub Release（tag = `vX.Y.Z`）发布，�
 
 > ARM64 暂停原因：上游 `scripts/ocr-assets.json` 缺少 `windows-arm64` 的 `runtimeRecovery` 条目，
 > `microsoft/onnxruntime` 整仓 404，`prepare-ocr.py` 又写死 `$PLUGINSDIR/app-64.7z`，Electron 打包阶段
-> 必然失败。重新启用前需先恢复并按当前上游版本更新 `patches/siyuan/ocr-arm64-recovery.patch`。
+> 会失败。重新启用前需解决 ARM64 运行时来源和成员路径，并实跑安装包构建；候选方案见 [待办](ROADMAP.md#待办)。
 
 ## Feature Modifications
 
@@ -78,6 +78,7 @@ Several changes have been made to improve privacy and user experience:
 ### 验证与运行时回归
 
 补丁能否应用、能否编译进产物、以及哪些行为还没有自动回归，见 [RUNTIME-REGRESSION.md](RUNTIME-REGRESSION.md)。
+开发续接请先看 [长期目标与待办](ROADMAP.md)，再看 [进度与交接](HANDOFF.md)。
 
 ### Automated Builds
 - `watch-upstream` checks every 6 hours, rehearses the whole patch series against the upstream tag, and triggers `release-docker` for the full image tag `vX.Y.Z-pN` when that tag is not yet published.
