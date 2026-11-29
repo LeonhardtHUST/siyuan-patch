@@ -2,6 +2,17 @@
 
 长期目标、优先级和当前待办见 [ROADMAP.md](ROADMAP.md)；验证方法见 [RUNTIME-REGRESSION.md](RUNTIME-REGRESSION.md)。实时发布状态以 `git log`、CI 运行记录与 GHCR 为准。
 
+## 2026-11-29：恢复 p8 发布流程
+
+用户确认仓库 Actions 已恢复；`main` 原合并提交 `7d9afe8` 未生成 push 检查，GHCR 尚无 p8。将本交接与待办作为纯文档变更合并触发新 `main` push，不改补丁、工作流或 `PATCH_REVISION=8`。发布仍以精确 SHA 的 GitHub push 闸门为准。
+
+## 2026-11-29：p8 已合并，发布被 GitHub Actions 阻塞
+
+- 用户已授权提交、推独立分支、开 PR、跟进 CI、合并和发布。提交 `ca0f9ef` 已推送至 `fix/p8-typst-pdf-export`，[PR #5](https://github.com/LeonhardtHUST/siyuan-patch/pull/5) 已 squash 合并到 `main`，SHA `7d9afe80bbdc69ac1538c11a924cbc33427b339d`。合并后回读确认其文件树与验收过的候选完全一致，本地 `main` 已快进。
+- GitHub 没有生成 PR Actions 检查，仓库也未配置必需 PR 检查。本地在 GitHub 生成的 PR 临时合并提交 `c0fe85f` 上执行了工作流的同等步骤：30/30 测试、基线与当前 checker 验证 `7 → 8`、差异检查均成功；这不是远端 CI。合并后查询 `check-image-version`：在 `main` 精确 SHA 上无 `push` 运行。
+- 派发 `release-docker`（`main`、`version=v3.8.12-p8`）返回 **HTTP 422 `Actions has been disabled for this repository`**，未创建运行。权限 API 同时返回 `enabled: true`、工作流显示 `active`，所以不能仅凭仓库开关确定禁用原因。GHCR 未发现 `v3.8.12-p8`。未改 Actions 配置、绕过闸门、手动推镜像或部署生产。
+- **恢复步骤。** 仓库所有者检查 [Actions 页面](https://github.com/LeonhardtHUST/siyuan-patch/actions) 和 [Actions 设置](https://github.com/LeonhardtHUST/siyuan-patch/settings/actions) 并恢复执行；若权限已启用但仍拒绝，需检查账号或平台限制。恢复后先查 `main` 的 push 运行；若旧事件未补跑，可用一条经检查的纯文档合并产生新 push（补丁身份仍为 8），等该 SHA 的检查成功后再派发并验收发布。任务板 `task-3` 已完成；`task-4` 等恢复。
+
 ## 2026-11-29：p8 Electron 验收与发布停止点
 
 - **真实应用通过。** 用 v3.8.12 Linux 内核、p8 本地 Electron 主进程和新编译的应用/导出资源，启动独立 HOME 和工作区（Electron 44.11.5、Xvfb）。安装与 p7 回归相同的 Typst 插件，在默认 `katex-first` 模式打开仅设 `custom-typstmath=1` 的测试文档。通过文档菜单 **Export → PDF → Confirm → 原生 Save** 完成保存，没有替换导出 IPC 或文件对话框。
