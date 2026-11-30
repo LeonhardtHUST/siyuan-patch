@@ -3,7 +3,7 @@
 本仓库的补丁改动都是「注入点 + 行为开关」，`git apply` 成功只说明上下文没漂移。要判断它们**在运行时是对的**，
 需要分层验证。下面按「成本从低到高、覆盖从弱到强」列出 L0–L5 六层。
 
-> L0、L1 与 L4 有流水线入口；L2 是产物人工抽检，L3 是可重复执行但未接入本仓库 CI 的源码测试。
+> L0、L1 与 L4 有流水线入口；L2 是产物人工抽检；L3 的定向套件独立于发布流程。
 > L5 需要隔离实例和可控网络，建议在补丁行为有实质变化时实测。当前待办见 [ROADMAP.md](ROADMAP.md)。
 
 ## L0 补丁可应用（自动）
@@ -45,18 +45,17 @@ done
 覆盖：补丁内容确实进了产物、未接入的 wip 没有误入。
 不覆盖：运行时分支是否被走到。
 
-## L3 打过补丁的源码树里跑定向测试（手工启动）
+## L3 打过补丁的源码树里跑定向测试
+
+[独立 PR 检查](.github/workflows/check-patch-regressions.yml)只在目标为 `main` 且 SiYuan 补丁、执行脚本或该工作流有变更时触发，也可手动运行。它不参与构建、发布和部署，不改变 `PATCH_REVISION`。
+
+本地复现（Node.js 24，在本仓库根目录运行，与 CI 同入口）：
 
 ```bash
-# 在 L0 的克隆里（已打补丁）
-cd app
-pnpm install --no-frozen-lockfile
-pnpm run test:focused src/protyle/scroll/contentPrefetch.test.ts \
-                      src/protyle/scroll/indexRequest.test.ts \
-                      src/boot/startupError.test.ts
+bash scripts/test-patch-regressions.sh
 ```
 
-覆盖：预取策略/边界、失效与取消逻辑、启动诊断的计时与阶段机。
+[执行脚本](scripts/test-patch-regressions.sh)重新克隆已固定的上游 tag 和提交，按 Docker 构建顺序应用 7 个补丁，用上游指定的 pnpm 版本和冻结锁文件安装依赖，不下载 Electron。重基线时同步更新脚本里的上游 tag 和提交。覆盖 PDF 导出公式属性、预取策略与取消、索引请求和启动诊断；不覆盖运行时环境或 Electron UI。
 注意：这些测试是补丁自带的，要用**反向验证**确认它们不是空转——在未打补丁的源码树上这些文件不存在或无法运行。
 
 2026-11-25 在真实 v3.8.12 + 全部 7 个补丁的源码树上实测（**p7 之后**：`math-renderer-registry` 与
@@ -143,7 +142,7 @@ docker inspect -f '{{.Config.Image}}' siyuan
 
 | 触发条件 | 需要跑 |
 |---|---|
-| 上游小版本（补丁只需重基线） | L0/L1/L4 流水线 + L2 抽检、手工启动 L3 |
+| 上游小版本（补丁只需重基线） | L0/L1/L4 流水线 + L2 抽检；补丁 PR 跑独立 L3 检查 |
 | 补丁行为有实质改动（如新增分支/阈值） | L0–L4 + 对应那条 L5 |
 | 部署端/镜像构建方式改动 | L0–L4 + 5.1 流量对比 |
 | 大版本升级 | L0–L5 全量 |

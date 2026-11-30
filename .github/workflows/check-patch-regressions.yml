@@ -1,0 +1,31 @@
+name: check-patch-regressions
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'patches/siyuan/**'
+      - 'scripts/test-patch-regressions.sh'
+      - '.github/workflows/check-patch-regressions.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  focused:
+    name: Headless patch regressions
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+
+      - name: Apply patches and run focused tests
+        run: bash scripts/test-patch-regressions.sh

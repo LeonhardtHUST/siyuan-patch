@@ -2,9 +2,42 @@
 
 长期目标、优先级和当前待办见 [ROADMAP.md](ROADMAP.md)；验证方法见 [RUNTIME-REGRESSION.md](RUNTIME-REGRESSION.md)。实时发布状态以 `git log`、CI 运行记录与 GHCR 为准。
 
+## 2026-11-30：定向回归 PR 检查
+
+- 新增[独立工作流](.github/workflows/check-patch-regressions.yml)，在目标为 `main` 的 PR 改动 SiYuan 补丁、本工作流或[执行脚本](scripts/test-patch-regressions.sh)时触发，也可手动运行。仅有 `contents: read`，不保留 checkout 凭据，不使用发布或部署流程。
+- 执行脚本固定上游 `v3.8.12` / `c901a60`，按现行 Docker 及上游预演的顺序逐项应用 7 个补丁。用 Node.js 24、上游声明的 pnpm 12.6.0 和冻结锁文件运行无头套件；安装跳过依赖构建脚本。重基线时同步更新上游 tag 和 commit。
+- 本地从全新克隆执行完整脚本：Node.js `24.22.3`，43/43 无头回归通过；仓库脚本测试 30/30，Bash 语法、YAML 解析、触发规则、补丁顺序和非镜像路径分类均核对通过。`PATCH_REVISION=8` 不变；未提交、未推送，GitHub Actions runner 首跑仍待验证。
+
+## p8 发布与生产验收结果
+
+- 2026-11-29 14:38 UTC 回读：[版本闸门](https://github.com/LeonhardtHUST/siyuan-patch/actions/runs/46261881300)、[双架构发布](https://github.com/LeonhardtHUST/siyuan-patch/actions/runs/46262106612)均成功；发布源 `1abf72c`。
+- GHCR `ghcr.io/leonhardthust/siyuan:v3.8.12-p8`：OCI index `sha256:430c0d5bd6c2c48a424ac836f7803d39a7bb4803af3f057d2b60a2c1a8cbb488`；`latest` 与 p8 同一摘要。
+  - `linux/amd64` manifest `sha256:65e7583fdc758db8761031846c95ed7884ed0d065a51bec79c9450c403889e3c`，已核对 tag、上游版本、完整 revision、补丁号。
+  - `linux/arm64` manifest `sha256:ed8a79d1b2f8b098ee2118a1437c064ff48dcd570aa450c21cb122be0e64d78a`，已核对 tag、上游版本、完整 revision、补丁号。
+- [生产部署记录](https://github.com/LeonhardtHUST/config/actions/runs/46265478324)验证实际运行镜像是 `ghcr.io/leonhardthust/siyuan:v3.8.12-p8`，版本 API 返回 `3.8.12`。由已授权的部署流程切换。部署日志于 13:04:26 UTC 确认健康。本机轮询在派发后遇 GitHub API EOF；已回读原运行补齐凭证，未重新派发。
+
+## p8 部署后图片预取复测
+
+- 2026-11-29 14:44 UTC：在原 p7 隔离容器上验证 p8 未改动的预取补丁。375 段合成文档、10 张本地 PNG、模拟 1.5 Mbps / 150 ms RTT；默认关闭、命中、前台取消各复做 3 次。
+- 默认关闭：0 个投机图片请求；开启：每段 8 个串行、不同 URL；前台动态加载取消正在进行的图片 Fetch，未继续发队列。实际图片渲染和 CDP 请求、响应均有回读。
+- `off` 每轮图片响应传输字节（CDP encodedDataLength，不含请求开销/全页面流量）：498770, 498770, 498770 B；正文入 DOM 等待中位数 370 ms。
+- `limit` 每轮图片响应传输字节（CDP encodedDataLength，不含请求开销/全页面流量）：502402, 502402, 502402 B；正文入 DOM 等待中位数 129 ms。
+- `cancel` 每轮图片响应传输字节（CDP encodedDataLength，不含请求开销/全页面流量）：498770, 498770, 498770 B；正文入 DOM 等待中位数 127 ms。
+- 本轮仅覆盖该夹具，并非 8 MiB/8 秒上限或所有缓存条件；[原始汇总](.scratch/p8-followup/image-summary.json)。
+- CI 候选：在 v3.8.12 已打补丁源码上，PDF 属性、内容预取、索引请求和启动诊断的[定向套件](.scratch/p8-followup/ci-candidate.log)已通过。尚未修改或推送 CI 工作流。
+
+## 2026-11-29：p8 生产部署已授权，等待镜像验收
+
+- 用户授权部署目标 `ghcr.io/leonhardthust/siyuan:v3.8.12-p8`。生产侧最近一次成功的 [deploy-siyuan](https://github.com/LeonhardtHUST/config/actions/runs/46245183437) 表明当时仍是 p7，决策为跳过；截至 12:39 UTC，p8 两架构仍在构建，尚未发起部署。
+- 本机[部署等待任务](.scratch/p8-release/deploy-after-release.py)已启动（[日志](.scratch/p8-release/deploy.log)），仅在远端发布成功并重新核对 GHCR 双架构身份后，才向现有 `config/deploy-siyuan@master` 派发一次，指定完整 tag 且 `force=false`。若自动部署已通过健康检查，不重复执行；若检测到更新版本或未明的生产状态，停止而不降级。
+- 成功验收要求日志同时确认运行镜像完整 tag 与 `/api/system/version` 返回 `3.8.12`。发生失败时回读既有回滚结果，不自动重试。任务板 `task-5` 依赖 `task-4`。
+- 已启动[部署后续任务](.scratch/p8-followup/run-after-deploy.sh)（[进度日志](.scratch/p8-followup/progress.log)）：有双架构与生产健康凭证才写回两份交接文档，随后在本地隔离环境重复三轮十图弱网测试，通过后试跑待接入 CI 的定向套件。准备期间单轮夹具试跑通过，未访问生产文档。任务板 `task-6` 依赖 `task-5`。
+
 ## 2026-11-29：恢复 p8 发布流程
 
-用户确认仓库 Actions 已恢复；`main` 原合并提交 `7d9afe8` 未生成 push 检查，GHCR 尚无 p8。将本交接与待办作为纯文档变更合并触发新 `main` push，不改补丁、工作流或 `PATCH_REVISION=8`。发布仍以精确 SHA 的 GitHub push 闸门为准。
+- Actions 恢复后，旧提交 `7d9afe8` 的 push 检查未补跑。纯文档 [PR #6](https://github.com/LeonhardtHUST/siyuan-patch/pull/6) 通过 [PR 检查](https://github.com/LeonhardtHUST/siyuan-patch/actions/runs/46261799873) 后合并，不改补丁、工作流或 `PATCH_REVISION=8`。新 `main` 为 `1abf72cc2385b5319e53b203cdd873f95daa1f1a`，同一 SHA 的 [push 版本闸门](https://github.com/LeonhardtHUST/siyuan-patch/actions/runs/46261881300) 已成功。
+- 已从 `main` 派发 [release-docker 46262106612](https://github.com/LeonhardtHUST/siyuan-patch/actions/runs/46262106612)，输入 `v3.8.12-p8`，核对 head SHA 匹配。准备阶段成功；截至 12:31 UTC，amd64/arm64 正在构建，尚未验收 GHCR。没有手动部署生产。
+- 本机已启动 [watch.sh](.scratch/p8-release/watch.sh) 跟踪固定运行号。仅在远端发布及两个构建任务成功后，[verify.py](.scratch/p8-release/verify.py) 才匿名读 GHCR：确认两个 Linux 平台与各自配置里的 tag、版本、完整 commit 和补丁号，并比对 `latest` 的 index digest。结果写入本机 `.scratch/p8-release/registry-verification.json`（成功才生成）；任务板 `task-4` 在完成核对后关闭。
 
 ## 2026-11-29：p8 已合并，发布被 GitHub Actions 阻塞
 
