@@ -8,7 +8,7 @@ name: release-windows
 # - 结构取自提交 e59ceee（2026-11-24 删除前的多平台 dist 工作流）的 Windows 矩阵项与步骤；
 #   linux（ubuntu-22.04 / ubuntu-24.04-arm）与 macOS 矩阵项及其专属步骤已删除。
 # - 补丁顺序沿用历史 PC 构建：disable-update → default-config → mock-vip-user
-#   → content-prefetch → startup-slow-loading。docker 镜像额外使用的 docker-build 与
+#   → content-prefetch → startup-slow-loading → expand-in-place → focus-controls。docker 镜像额外使用的 docker-build 与
 #   math-renderer-registry 在 Windows 构建中**不应用**（历史 PC 构建同样不应用）。
 # - 平台侧补丁（iOS / Android / mac）已随 2026-11-24 清理删除，本文件不引用。
 # - 历史 Windows 构建不需要代码签名，因此不引入任何新的 secret 依赖。
@@ -110,6 +110,8 @@ jobs:
           git apply "${workspace}/siyuan-note/patches/siyuan/mock-vip-user.patch"
           git apply "${workspace}/siyuan-note/patches/siyuan/content-prefetch.patch"
           git apply "${workspace}/siyuan-note/patches/siyuan/startup-slow-loading.patch"
+          git apply "${workspace}/siyuan-note/patches/siyuan/expand-in-place.patch"
+          git apply "${workspace}/siyuan-note/patches/siyuan/focus-controls.patch"
 
           git status
 

@@ -162,6 +162,8 @@ jobs:
           git apply "${{ github.workspace }}/siyuan-note/patches/siyuan/math-renderer-registry.patch"
           git apply "${{ github.workspace }}/siyuan-note/patches/siyuan/content-prefetch.patch"
           git apply "${{ github.workspace }}/siyuan-note/patches/siyuan/startup-slow-loading.patch"
+          git apply "${{ github.workspace }}/siyuan-note/patches/siyuan/expand-in-place.patch"
+          git apply "${{ github.workspace }}/siyuan-note/patches/siyuan/focus-controls.patch"
 
           git status
 

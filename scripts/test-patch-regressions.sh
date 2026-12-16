@@ -22,7 +22,7 @@ fi
 
 # Keep this order identical to release-docker and watch-upstream.
 patches=(disable-update default-config mock-vip-user docker-build
-  math-renderer-registry content-prefetch startup-slow-loading)
+  math-renderer-registry content-prefetch startup-slow-loading expand-in-place focus-controls)
 for name in "${patches[@]}"; do
   printf 'Applying %s.patch\n' "$name"
   git -C "$upstream" apply "$repo_root/patches/siyuan/$name.patch"
@@ -41,4 +41,13 @@ node --import tsx --experimental-test-module-mocks --test \
   tests/pdfExportMathAttrs.test.js \
   src/protyle/scroll/contentPrefetch.test.ts \
   src/protyle/scroll/indexRequest.test.ts \
-  src/boot/startupError.test.ts
+  src/boot/startupError.test.ts \
+  src/protyle/wysiwyg/embedFocus.test.ts \
+  src/editor/outlineNavigation.test.ts \
+  src/util/referenceFold.test.ts \
+  src/protyle/util/focusFold.test.ts \
+  src/menus/zoomOut.test.ts \
+  src/menus/navigationFocus.test.ts \
+  src/boot/globalEvent/readonlyKeydown.test.ts \
+  src/protyle/util/focusBar.test.ts \
+  src/protyle/util/focusEscape.test.ts

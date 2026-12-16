@@ -1,0 +1,160 @@
+diff --git a/app/src/editor/outlineNavigation.test.ts b/app/src/editor/outlineNavigation.test.ts
+index cbfbc5a..a61f8f3 100644
+--- a/app/src/editor/outlineNavigation.test.ts
++++ b/app/src/editor/outlineNavigation.test.ts
+@@ -151,6 +151,7 @@ const setupNavigation = (loaded: boolean, action: "focus" | "highlight") => {
+         panel, scrollWrites, requests, syncPanel, outlineUpdates,
+         reloadOutline: () => context.updateOutline({outline: [context.outline]}, protyle, true),
+         clickHeading: () => context.outline.click(rows[1]),
++        captureOpen: (callback: (options: {action: string[]}) => void) => { context.openFile = callback; },
+         highlight: () => rows.find(row => row.classList.contains("b3-list-item--focus"))?.id,
+         bodyTarget: () => bodyTarget,
+         caret: () => selected.startContainer.id,
+@@ -164,6 +165,21 @@ const setupNavigation = (loaded: boolean, action: "focus" | "highlight") => {
+     };
+ };
+ 
++test("outline keeps visible folded headings in context and can reach hidden descendants", async () => {
++    for (const hidden of [false, true]) {
++        const fixture = setupNavigation(true, "focus");
++        const actions: string[][] = [];
++        fixture.captureOpen(options => actions.push(Array.from(options.action)));
++        fixture.clickHeading();
++        fixture.requests[0].callback({data: {isFolded: true, isHidden: hidden, isRoot: false}});
++        fixture.requests[1].callback({code: 0, data: {rootID: "doc"}});
++        await setImmediate();
++        assert.equal(actions.length, 1);
++        assert.equal(actions[0].includes("all"), hidden);
++        assert.equal(actions[0].includes("context"), !hidden);
++    }
++});
++
+ for (const loaded of [true, false]) {
+     for (const action of ["focus", "highlight"] as const) {
+         for (const pending of ["fold", "block-info"]) {
+diff --git a/app/src/layout/dock/Outline.ts b/app/src/layout/dock/Outline.ts
+index 8ab2dbb..d567254 100644
+--- a/app/src/layout/dock/Outline.ts
++++ b/app/src/layout/dock/Outline.ts
+@@ -148,7 +148,7 @@ export class Outline extends Model {
+                             scrollPosition: "start",
+                             action: zoomIn ? [action, Constants.CB_GET_ALL, Constants.CB_GET_HTML, Constants.CB_GET_OUTLINE] : [action, Constants.CB_GET_OUTLINE, Constants.CB_GET_SETID, Constants.CB_GET_CONTEXT, Constants.CB_GET_HTML],
+                         });
+-                    });
++                    }, true);
+                 }
+             },
+             ctrlClick: (element: HTMLElement, event) => {
+@@ -1074,7 +1074,7 @@ export class Outline extends Model {
+                             scrollPosition: "start",
+                             action: zoomIn ? [action, Constants.CB_GET_ALL, Constants.CB_GET_HTML, Constants.CB_GET_OUTLINE] : [action, Constants.CB_GET_OUTLINE, Constants.CB_GET_SETID, Constants.CB_GET_CONTEXT, Constants.CB_GET_HTML],
+                         });
+-                    });
++                    }, true);
+                     const headingSubMenu = [];
+                     if (currentLevel !== 1) {
+                         headingSubMenu.push(this.genHeadingTransform(id, 1));
+diff --git a/app/src/mobile/dock/MobileOutline.ts b/app/src/mobile/dock/MobileOutline.ts
+index a4e3fea..7254306 100644
+--- a/app/src/mobile/dock/MobileOutline.ts
++++ b/app/src/mobile/dock/MobileOutline.ts
+@@ -113,7 +113,7 @@ export class MobileOutline extends Model {
+                         openMobileFileById(options.app, id, zoomIn ? [Constants.CB_GET_HL, Constants.CB_GET_ALL, Constants.CB_GET_HTML, Constants.CB_GET_OUTLINE] :
+                                 [Constants.CB_GET_HL, Constants.CB_GET_OUTLINE, Constants.CB_GET_SETID, Constants.CB_GET_CONTEXT, Constants.CB_GET_HTML],
+                             "start");
+-                    });
++                    }, true);
+                 }
+             },
+             toggleClick: (liElement) => {
+diff --git a/app/src/protyle/wysiwyg/embedFocus.test.ts b/app/src/protyle/wysiwyg/embedFocus.test.ts
+index 751e6af..db151e6 100644
+--- a/app/src/protyle/wysiwyg/embedFocus.test.ts
++++ b/app/src/protyle/wysiwyg/embedFocus.test.ts
+@@ -6,7 +6,7 @@ import {createSourceFile, isIfStatement, ModuleKind, ScriptTarget, transpileModu
+ 
+ const {parse} = require("ifdef-loader/preprocessor");
+ 
+-test("embedded list markers retain task actions without focusing another document", () => {
++const listMarkerBranch = () => {
+     const source = createSourceFile("index.ts", readFileSync("src/protyle/wysiwyg/index.ts", "utf8"), ScriptTarget.Latest, true);
+     let branch = "";
+     const visit = (node: import("typescript").Node) => {
+@@ -17,6 +17,39 @@ test("embedded list markers retain task actions without focusing another documen
+     };
+     visit(source);
+     assert.ok(branch);
++    return transpileModule(`(() => ${branch})()`, {compilerOptions: {target: ScriptTarget.ES2021}}).outputText;
++};
++
++test("folded list markers expand in place and preserve explicit actions", () => {
++    const code = listMarkerBranch();
++    for (const mode of ["plain", "disabledSetting", "embedded", "task", "ctrl", "current", "readonly", "view"]) {
++        const calls: string[] = [];
++        const item = {getAttribute: (name: string) => name === "fold" ? "1" : "item"};
++        const protyle = {disabled: mode === "readonly" || mode === "view", block: {showAll: true, id: mode === "current" ? "item" : "parent"}};
++        runInNewContext(code, {
++            event: {altKey: false, shiftKey: false, stopPropagation() {}, preventDefault() {}},
++            actionElement: {parentElement: item, classList: {contains: () => mode === "task"}},
++            ctrlIsPressed: mode === "ctrl", protyle,
++            window: {siyuan: {config: {editor: {listItemDotNumberClickFocus: mode !== "disabledSetting"}}}},
++            document: {getElementById: (): undefined => undefined},
++            isInEmbedBlock: () => mode === "embedded", shouldOpenListItemAttr: () => false,
++            hasViewFoldContext: () => mode === "view",
++            setFold: (editor: unknown, target: unknown) => {
++                assert.equal(editor, protyle);
++                assert.equal(target, item);
++                calls.push("unfold");
++            },
++            zoomOut: () => calls.push("focus"), enterBack: () => calls.push("back"),
++            toggleTaskListItem: () => calls.push("task"),
++        });
++        const expected: Record<string, string[]> = {plain: ["unfold"], disabledSetting: ["unfold"], embedded: [],
++            task: ["task"], ctrl: ["focus"], current: ["back"], readonly: [], view: ["unfold"]};
++        assert.deepEqual(calls, expected[mode], mode);
++    }
++});
++
++test("embedded list markers retain task actions without focusing another document", () => {
++    const code = listMarkerBranch();
+     for (const embedded of [false, true]) {
+         for (const ctrlIsPressed of [false, true]) {
+             for (const task of [false, true]) {
+@@ -25,7 +58,7 @@ test("embedded list markers retain task actions without focusing another documen
+                     classList: {contains: () => task}};
+                 const protyle = {disabled: false, block: {},
+                     config: {}, wysiwyg: {element: {}}};
+-                runInNewContext(transpileModule(`(() => ${branch})()`, {compilerOptions: {target: ScriptTarget.ES2021}}).outputText, {
++                runInNewContext(code, {
+                     event: {altKey: false, shiftKey: false, stopPropagation() {}, preventDefault() {}},
+                     actionElement, ctrlIsPressed, protyle,
+                     window: {siyuan: {config: {editor: {listItemDotNumberClickFocus: true}}}},
+diff --git a/app/src/protyle/wysiwyg/index.ts b/app/src/protyle/wysiwyg/index.ts
+index a421936..198b23b 100644
+--- a/app/src/protyle/wysiwyg/index.ts
++++ b/app/src/protyle/wysiwyg/index.ts
+@@ -5482,11 +5482,19 @@ export class WYSIWYG {
+                                 /// #endif
+                                 toggleTaskListItem(protyle, actionElement.parentElement);
+                             }
+-                        } else if (window.siyuan.config.editor.listItemDotNumberClickFocus && !isInEmbedBlock(actionElement)) {
+-                            if (protyle.block.showAll && protyle.block.id === actionId) {
+-                                enterBack(protyle, actionId);
+-                            } else {
+-                                zoomOut({protyle, id: actionId});
++                        } else if (!isInEmbedBlock(actionElement)) {
++                            const focused = protyle.block.showAll && protyle.block.id === actionId;
++                            if (!focused && actionElement.parentElement.getAttribute("fold") === "1") {
++                                // 普通点击折叠标记只在原处展开，显式聚焦由上面的快捷操作处理。
++                                if (!protyle.disabled || hasViewFoldContext(protyle)) {
++                                    setFold(protyle, actionElement.parentElement);
++                                }
++                            } else if (window.siyuan.config.editor.listItemDotNumberClickFocus) {
++                                if (focused) {
++                                    enterBack(protyle, actionId);
++                                } else {
++                                    zoomOut({protyle, id: actionId});
++                                }
+                             }
+                         }
+                     }

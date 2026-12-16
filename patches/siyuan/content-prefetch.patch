@@ -258,6 +258,19 @@ index fd1a30b..baaf442 100644
  	"agentQuoteText": "Цитувати текст",
  	"agentQuote": "Процитувати в чаті з агентом",
  	"agentContinueEditing": "Продовжити в чаті з агентом",
+diff --git a/app/appearance/langs/vi.json b/app/appearance/langs/vi.json
+index 0a25ac6..7e5143d 100644
+--- a/app/appearance/langs/vi.json
++++ b/app/appearance/langs/vi.json
+@@ -490,6 +490,8 @@
+ 	"agentQuoteAdded": "Đã thêm trích dẫn vào cuộc trò chuyện với tác nhân (${count})",
+ 	"saveToGallery": "Lưu vào thư viện ảnh",
+ 	"bazaarUpdateDate": "Ngày cập nhật",
++	"contentPrefetch": "Tải trước nội dung",
++	"contentPrefetchTip": "Tải trước nội dung lân cận trong tài liệu hiện tại và hình ảnh cục bộ khi đọc để giảm thời gian chờ khi cuộn. Mặc định tắt.",
+ 	"agentQuoteText": "Trích dẫn văn bản",
+ 	"agentQuote": "Trích dẫn trong cuộc trò chuyện với tác nhân",
+ 	"agentContinueEditing": "Tiếp tục trò chuyện với tác nhân",
 diff --git a/app/appearance/langs/zh-CN.json b/app/appearance/langs/zh-CN.json
 index cbec840..17e047d 100644
 --- a/app/appearance/langs/zh-CN.json

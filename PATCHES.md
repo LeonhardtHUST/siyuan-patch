@@ -74,12 +74,14 @@ docker 镜像的构建入口仍是 `watch-upstream` → `release-docker`。
 | **`patches/siyuan/math-renderer-registry.patch`** | **数学渲染器注册表：允许插件在 KaTeX 之前认领公式节点** | **docker（已接）** | **本 fork 新增，见下** |
 | **`patches/siyuan/content-prefetch.patch`** | **可选的块边界内容预取与同源图片预取** | **Docker、Windows** | **默认关闭，见下；已重基线到 v3.9.0** |
 | **`patches/siyuan/startup-slow-loading.patch`** | **慢启动诊断：页面资源阶段独立 120 秒预算，业务阶段仍 30 秒** | **Docker、Windows** | **本 fork 新增，见下** |
+| **`patches/siyuan/expand-in-place.patch`** | **折叠列表原地展开，大纲定位可见标题时保留上下文** | **Docker、Windows** | [聚焦交互方案及边界](FOCUS-MODE.md) |
+| **`patches/siyuan/focus-controls.patch`** | **聚焦状态、层级导航与 Esc 退出** | **Docker、Windows** | [交互与验证](FOCUS-MODE.md) |
 
 > `math-renderer-registry` 与 `content-prefetch` 还会同步更新上游那批「剔除 import + 手工注入依赖表」的
 > 隔离夹具（12 个测试文件），保证打完补丁的源码树 `pnpm test` 无补丁引入的红灯。
 >
 > Windows 桌面端构建（`release-windows.yml`）应用上表中的 `disable-update`、`default-config`、
-> `mock-vip-user`、`content-prefetch`、`startup-slow-loading` 五项；`docker-build` 与
+> `mock-vip-user`、`content-prefetch`、`startup-slow-loading`、`expand-in-place`、`focus-controls` 七项；`docker-build` 与
 > `math-renderer-registry` 是 docker 专用，Windows 不应用（与历史 PC 构建一致）。
 > 平台侧补丁 `patches/siyuan-ios/*`、`patches/siyuan-android/*` 与 `patches/siyuan/ocr-arm64-recovery.patch` 已删除。
 
@@ -302,7 +304,7 @@ publish 再用 `docker buildx imagetools create` 把它们**扁平化**合并成
 > 要么（上游采用的做法，也是本仓库现在的做法）在 `skipNewVerInstallPkg()` 里把该检查补回去并先把
 > 标志位改写为 false——因为 `checkDownloadInstallPkg()` 会先调它再读配置，效果等价。
 > `disable-update` / `default-config` / `docker-build` 三个上游自带补丁跟随上游版本维护，
-> 本 fork 额外维护 `math-renderer-registry.patch`、`content-prefetch.patch`、`startup-slow-loading.patch`。
+> 本 fork 额外维护 `math-renderer-registry.patch`、`content-prefetch.patch`、`startup-slow-loading.patch`、`expand-in-place.patch`、`focus-controls.patch`。
 
 ## 未接入的 WIP：`wip/math-conversion/`
 

@@ -1,0 +1,1111 @@
+diff --git a/app/appearance/langs/ar.json b/app/appearance/langs/ar.json
+index 4d086c5..0a9d868 100644
+--- a/app/appearance/langs/ar.json
++++ b/app/appearance/langs/ar.json
+@@ -2852,6 +2852,10 @@
+ 	"sortByFiletree": "استخدام قواعد فرز لوحة المستندات",
+ 	"tabToWindow": "الانتقال إلى نافذة جديدة",
+ 	"openByNewWindow": "فتح باستخدام نافذة جديدة",
++	"focusModeActive": "وضع التركيز",
++	"focusModeUp": "للأعلى",
++	"focusModeExit": "خروج",
++	"focusModeHint": "وضع التركيز مفعّل. انقر على «خروج» للعودة إلى المستند الكامل.",
+ 	"exitFocus": "الخروج من التركيز",
+ 	"pointExchangeSize": "تبادل النقاط",
+ 	"panels": "لوحات",
+diff --git a/app/appearance/langs/de.json b/app/appearance/langs/de.json
+index 44765e4..ca6d358 100644
+--- a/app/appearance/langs/de.json
++++ b/app/appearance/langs/de.json
+@@ -2852,6 +2852,10 @@
+ 	"sortByFiletree": "Sortierregeln des Dokument-Panels verwenden",
+ 	"tabToWindow": "In neues Fenster verschieben",
+ 	"openByNewWindow": "Mit neuem Fenster öffnen",
++	"focusModeActive": "Fokusmodus",
++	"focusModeUp": "Höher",
++	"focusModeExit": "Beenden",
++	"focusModeHint": "Der Fokusmodus ist aktiv. Mit „Beenden“ kehrst du zum gesamten Dokument zurück.",
+ 	"exitFocus": "Fokus beenden",
+ 	"pointExchangeSize": "Punktwechsel",
+ 	"panels": "Panels",
+diff --git a/app/appearance/langs/en.json b/app/appearance/langs/en.json
+index 2e077f3..fc507c3 100644
+--- a/app/appearance/langs/en.json
++++ b/app/appearance/langs/en.json
+@@ -2852,6 +2852,10 @@
+ 	"sortByFiletree": "Use document panel sorting rules",
+ 	"tabToWindow": "Move to New Window",
+ 	"openByNewWindow": "Open with New Window",
++	"focusModeActive": "Focused",
++	"focusModeUp": "Up",
++	"focusModeExit": "Exit",
++	"focusModeHint": "Select “Exit” to return to the full document.",
+ 	"exitFocus": "Exit focus",
+ 	"pointExchangeSize": "Point Exchange",
+ 	"panels": "Panels",
+diff --git a/app/appearance/langs/es.json b/app/appearance/langs/es.json
+index 07dbc26..c7d33b7 100644
+--- a/app/appearance/langs/es.json
++++ b/app/appearance/langs/es.json
+@@ -2852,6 +2852,10 @@
+ 	"sortByFiletree": "Usar las reglas de ordenación del panel de documentos",
+ 	"tabToWindow": "Mover a una Nueva Ventana",
+ 	"openByNewWindow": "Abrir en Nueva Ventana",
++	"focusModeActive": "Enfoque activo",
++	"focusModeUp": "Subir",
++	"focusModeExit": "Salir",
++	"focusModeHint": "El enfoque está activo. Selecciona «Salir» para volver al documento completo.",
+ 	"exitFocus": "Salir del enfoque",
+ 	"pointExchangeSize": "Intercambio de puntos",
+ 	"panels": "Paneles",
+diff --git a/app/appearance/langs/fr.json b/app/appearance/langs/fr.json
+index 32224c9..f39550d 100644
+--- a/app/appearance/langs/fr.json
++++ b/app/appearance/langs/fr.json
+@@ -2852,6 +2852,10 @@
+ 	"sortByFiletree": "Utiliser les règles de tri du panneau de documents",
+ 	"tabToWindow": "Passer à une nouvelle fenêtre",
+ 	"openByNewWindow": "Ouvrir avec une nouvelle fenêtre",
++	"focusModeActive": "Focus actif",
++	"focusModeUp": "Remonter",
++	"focusModeExit": "Quitter",
++	"focusModeHint": "Le focus est actif. Cliquez sur « Quitter » pour revenir au document complet.",
+ 	"exitFocus": "Quitter le focus",
+ 	"pointExchangeSize": "Échange de points",
+ 	"panels": "Panneaux",
+diff --git a/app/appearance/langs/he.json b/app/appearance/langs/he.json
+index fdbcc24..3c42d7c 100644
+--- a/app/appearance/langs/he.json
++++ b/app/appearance/langs/he.json
+@@ -2852,6 +2852,10 @@
+ 	"sortByFiletree": "השתמש בכללי המיון של לוח המסמכים",
+ 	"tabToWindow": "העבר לחלון חדש",
+ 	"openByNewWindow": "פתח עם חלון חדש",
++	"focusModeActive": "מצב התמקדות",
++	"focusModeUp": "רמה למעלה",
++	"focusModeExit": "יציאה",
++	"focusModeHint": "מצב התמקדות פעיל. לחצו על „יציאה” כדי לחזור למסמך המלא.",
+ 	"exitFocus": "יציאה מהתמקדות",
+ 	"pointExchangeSize": "נמען שינוי",
+ 	"panels": "פאנלים",
+diff --git a/app/appearance/langs/hi.json b/app/appearance/langs/hi.json
+index 7e4a793..c37bd41 100644
+--- a/app/appearance/langs/hi.json
++++ b/app/appearance/langs/hi.json
+@@ -2852,6 +2852,10 @@
+ 	"sortByFiletree": "दस्तावेज़ पैनल के क्रमबद्धता नियमों का उपयोग करें",
+ 	"tabToWindow": "नई विंडो में ले जाएं",
+ 	"openByNewWindow": "नई विंडो में खोलें",
++	"focusModeActive": "फ़ोकस मोड",
++	"focusModeUp": "ऊपर",
++	"focusModeExit": "बाहर निकलें",
++	"focusModeHint": "फ़ोकस मोड चालू है। पूरे दस्तावेज़ पर लौटने के लिए “बाहर निकलें” चुनें।",
+ 	"exitFocus": "फ़ोकस से बाहर निकलें",
+ 	"pointExchangeSize": "पॉइंट एक्सचेंज",
+ 	"panels": "पैनल",
+diff --git a/app/appearance/langs/id.json b/app/appearance/langs/id.json
+index 5fea3a9..ea40be3 100644
+--- a/app/appearance/langs/id.json
++++ b/app/appearance/langs/id.json
+@@ -2852,6 +2852,10 @@
+ 	"sortByFiletree": "Gunakan aturan pengurutan panel dokumen",
+ 	"tabToWindow": "Pindahkan ke Jendela Baru",
+ 	"openByNewWindow": "Buka dengan Jendela Baru",
++	"focusModeActive": "Mode fokus",
++	"focusModeUp": "Naik",
++	"focusModeExit": "Keluar",
++	"focusModeHint": "Mode fokus aktif. Pilih “Keluar” untuk kembali ke dokumen lengkap.",
+ 	"exitFocus": "Keluar dari fokus",
+ 	"pointExchangeSize": "Tukar Poin",
+ 	"panels": "Panel",
+diff --git a/app/appearance/langs/it.json b/app/appearance/langs/it.json
+index 6275435..9e429a7 100644
+--- a/app/appearance/langs/it.json
++++ b/app/appearance/langs/it.json
+@@ -2852,6 +2852,10 @@
+ 	"sortByFiletree": "Usa le regole di ordinamento del pannello documenti",
+ 	"tabToWindow": "Sposta in una nuova finestra",
+ 	"openByNewWindow": "Apri in una nuova finestra",
++	"focusModeActive": "Modalità focus",
++	"focusModeUp": "Su",
++	"focusModeExit": "Esci",
++	"focusModeHint": "La modalità focus è attiva. Seleziona «Esci» per tornare al documento completo.",
+ 	"exitFocus": "Esci dalla modalità focus",
+ 	"pointExchangeSize": "Dimensione dello scambio di punti",
+ 	"panels": "Pannelli",
+diff --git a/app/appearance/langs/ja.json b/app/appearance/langs/ja.json
+index 1d8287a..04593f4 100644
+--- a/app/appearance/langs/ja.json
++++ b/app/appearance/langs/ja.json
+@@ -2852,6 +2852,10 @@
+ 	"sortByFiletree": "ドキュメントパネルの並べ替えルールを使う",
+ 	"tabToWindow": "新しいウィンドウに移動",
+ 	"openByNewWindow": "新しいウィンドウで開く",
++	"focusModeActive": "フォーカス中",
++	"focusModeUp": "上の階層",
++	"focusModeExit": "解除",
++	"focusModeHint": "フォーカス中です。「解除」をクリックすると文書全体に戻ります。",
+ 	"exitFocus": "フォーカス解除",
+ 	"pointExchangeSize": "ポイント交換",
+ 	"panels": "パネル",
+diff --git a/app/appearance/langs/ko.json b/app/appearance/langs/ko.json
+index 68850d6..a0b7ba8 100644
+--- a/app/appearance/langs/ko.json
++++ b/app/appearance/langs/ko.json
+@@ -2852,6 +2852,10 @@
+ 	"sortByFiletree": "문서 패널 정렬 규칙 사용",
+ 	"tabToWindow": "새 창으로 이동",
+ 	"openByNewWindow": "새 창으로 열기",
++	"focusModeActive": "포커스 중",
++	"focusModeUp": "상위로",
++	"focusModeExit": "종료",
++	"focusModeHint": "포커스 모드입니다. 전체 문서로 돌아가려면 ‘종료’를 선택하세요.",
+ 	"exitFocus": "포커스 종료",
+ 	"pointExchangeSize": "포인트 교환",
+ 	"panels": "패널",
+diff --git a/app/appearance/langs/nl.json b/app/appearance/langs/nl.json
+index 6b2eea9..da68990 100644
+--- a/app/appearance/langs/nl.json
++++ b/app/appearance/langs/nl.json
+@@ -2852,6 +2852,10 @@
+ 	"sortByFiletree": "Sorteerregels van het documentpaneel gebruiken",
+ 	"tabToWindow": "Naar nieuw venster",
+ 	"openByNewWindow": "Openen met nieuw venster",
++	"focusModeActive": "Focus actief",
++	"focusModeUp": "Omhoog",
++	"focusModeExit": "Verlaten",
++	"focusModeHint": "Focus is actief. Kies ‘Verlaten’ om terug te gaan naar het volledige document.",
+ 	"exitFocus": "Focus verlaten",
+ 	"pointExchangeSize": "Puntuitwisseling",
+ 	"panels": "Panelen",
+diff --git a/app/appearance/langs/pl.json b/app/appearance/langs/pl.json
+index be79b95..8627e1f 100644
+--- a/app/appearance/langs/pl.json
++++ b/app/appearance/langs/pl.json
+@@ -2852,6 +2852,10 @@
+ 	"sortByFiletree": "Użyj reguł sortowania panelu dokumentów",
+ 	"tabToWindow": "Przenieś do nowego okna",
+ 	"openByNewWindow": "Otwórz w nowym oknie",
++	"focusModeActive": "Tryb fokusu",
++	"focusModeUp": "Poziom wyżej",
++	"focusModeExit": "Wyjdź",
++	"focusModeHint": "Tryb fokusu jest włączony. Wybierz „Wyjdź”, aby wrócić do całego dokumentu.",
+ 	"exitFocus": "Wyjdź z fokusu",
+ 	"pointExchangeSize": "Wymiana punktów",
+ 	"panels": "Panele",
+diff --git a/app/appearance/langs/pt-BR.json b/app/appearance/langs/pt-BR.json
+index 199a7e2..2ca7226 100644
+--- a/app/appearance/langs/pt-BR.json
++++ b/app/appearance/langs/pt-BR.json
+@@ -2852,6 +2852,10 @@
+ 	"sortByFiletree": "Usar regras de ordenação do painel de documentos",
+ 	"tabToWindow": "Mover para Nova Janela",
+ 	"openByNewWindow": "Abrir com Nova Janela",
++	"focusModeActive": "Em foco",
++	"focusModeUp": "Subir",
++	"focusModeExit": "Sair",
++	"focusModeHint": "O foco está ativo. Selecione “Sair” para voltar ao documento completo.",
+ 	"exitFocus": "Sair do foco",
+ 	"pointExchangeSize": "Troca de Pontos",
+ 	"panels": "Painéis",
+diff --git a/app/appearance/langs/ru.json b/app/appearance/langs/ru.json
+index 34a2c0c..3f55db3 100644
+--- a/app/appearance/langs/ru.json
++++ b/app/appearance/langs/ru.json
+@@ -2852,6 +2852,10 @@
+ 	"sortByFiletree": "Использовать правила сортировки панели документов",
+ 	"tabToWindow": "Переместить в новое окно",
+ 	"openByNewWindow": "Открыть в новом окне",
++	"focusModeActive": "В фокусе",
++	"focusModeUp": "Выше",
++	"focusModeExit": "Выйти",
++	"focusModeHint": "Включён режим фокуса. Нажмите «Выйти», чтобы вернуться к полному документу.",
+ 	"exitFocus": "Выйти из фокуса",
+ 	"pointExchangeSize": "Обмен точками",
+ 	"panels": "Панели",
+diff --git a/app/appearance/langs/sk.json b/app/appearance/langs/sk.json
+index b8f9032..e6a70ed 100644
+--- a/app/appearance/langs/sk.json
++++ b/app/appearance/langs/sk.json
+@@ -2852,6 +2852,10 @@
+ 	"sortByFiletree": "Použiť pravidlá radenia panela dokumentov",
+ 	"tabToWindow": "Presunúť do nového okna",
+ 	"openByNewWindow": "Otvoriť v novom okne",
++	"focusModeActive": "Zameranie",
++	"focusModeUp": "Vyššie",
++	"focusModeExit": "Ukončiť",
++	"focusModeHint": "Zameranie je aktívne. Kliknutím na „Ukončiť“ sa vrátite k celému dokumentu.",
+ 	"exitFocus": "Ukončiť zameranie",
+ 	"pointExchangeSize": "Výmena bodov",
+ 	"panels": "Panely",
+diff --git a/app/appearance/langs/sr.json b/app/appearance/langs/sr.json
+index 91d91f6..71a9484 100644
+--- a/app/appearance/langs/sr.json
++++ b/app/appearance/langs/sr.json
+@@ -2852,6 +2852,10 @@
+ 	"sortByFiletree": "Koristi redosled iz panela dokumenata",
+ 	"tabToWindow": "Premesti u novi prozor",
+ 	"openByNewWindow": "Otvori u novom prozoru",
++	"focusModeActive": "U fokusu",
++	"focusModeUp": "Nivo iznad",
++	"focusModeExit": "Izađi",
++	"focusModeHint": "Fokus je aktivan. Izaberite „Izađi“ da biste se vratili na ceo dokument.",
+ 	"exitFocus": "Izađi iz fokusa",
+ 	"pointExchangeSize": "Zamena poena",
+ 	"panels": "Paneli",
+diff --git a/app/appearance/langs/th.json b/app/appearance/langs/th.json
+index af23590..af5e298 100644
+--- a/app/appearance/langs/th.json
++++ b/app/appearance/langs/th.json
+@@ -2852,6 +2852,10 @@
+ 	"sortByFiletree": "ใช้กฎการเรียงลำดับของแผงเอกสาร",
+ 	"tabToWindow": "ย้ายไปหน้าต่างใหม่",
+ 	"openByNewWindow": "เปิดหน้าต่างใหม่",
++	"focusModeActive": "กำลังโฟกัส",
++	"focusModeUp": "ระดับบน",
++	"focusModeExit": "ออก",
++	"focusModeHint": "กำลังโฟกัสอยู่ เลือก “ออก” เพื่อกลับไปดูเอกสารทั้งหมด",
+ 	"exitFocus": "ออกโฟกัส",
+ 	"pointExchangeSize": "แลกแต้ม",
+ 	"panels": "แผง",
+diff --git a/app/appearance/langs/tr.json b/app/appearance/langs/tr.json
+index df4a4bd..c270fbf 100644
+--- a/app/appearance/langs/tr.json
++++ b/app/appearance/langs/tr.json
+@@ -2852,6 +2852,10 @@
+ 	"sortByFiletree": "Belge paneli sıralama kurallarını kullan",
+ 	"tabToWindow": "Yeni pencereye taşı",
+ 	"openByNewWindow": "Yeni pencerede aç",
++	"focusModeActive": "Odak modu",
++	"focusModeUp": "Üst düzey",
++	"focusModeExit": "Çık",
++	"focusModeHint": "Odak modu açık. Belgenin tamamına dönmek için “Çık” seçeneğini kullanın.",
+ 	"exitFocus": "Odak modundan çık",
+ 	"pointExchangeSize": "Puan değişimi",
+ 	"panels": "Paneller",
+diff --git a/app/appearance/langs/uk.json b/app/appearance/langs/uk.json
+index baaf442..7a3b476 100644
+--- a/app/appearance/langs/uk.json
++++ b/app/appearance/langs/uk.json
+@@ -2852,6 +2852,10 @@
+ 	"sortByFiletree": "Використовувати правила сортування панелі документів",
+ 	"tabToWindow": "Перемістити в нове вікно",
+ 	"openByNewWindow": "Відкрити в новому вікні",
++	"focusModeActive": "У фокусі",
++	"focusModeUp": "Вище",
++	"focusModeExit": "Вийти",
++	"focusModeHint": "Увімкнено режим фокусу. Натисніть «Вийти», щоб повернутися до повного документа.",
+ 	"exitFocus": "Вийти з фокусу",
+ 	"pointExchangeSize": "Обмін балів",
+ 	"panels": "Панелі",
+diff --git a/app/appearance/langs/vi.json b/app/appearance/langs/vi.json
+index 7e5143d..7c59abf 100644
+--- a/app/appearance/langs/vi.json
++++ b/app/appearance/langs/vi.json
+@@ -2854,6 +2854,10 @@
+ 	"sortByFiletree": "Dùng quy tắc sắp xếp của bảng tài liệu",
+ 	"tabToWindow": "Di chuyển đến cửa sổ mới",
+ 	"openByNewWindow": "Mở trong cửa sổ mới",
++	"focusModeActive": "Đang tập trung",
++	"focusModeUp": "Lên một cấp",
++	"focusModeExit": "Thoát",
++	"focusModeHint": "Chế độ tập trung đang bật. Chọn “Thoát” để quay lại toàn bộ tài liệu.",
+ 	"exitFocus": "Thoát chế độ tập trung",
+ 	"pointExchangeSize": "Đổi điểm",
+ 	"panels": "Bảng",
+diff --git a/app/appearance/langs/zh-CN.json b/app/appearance/langs/zh-CN.json
+index 17e047d..08ded11 100644
+--- a/app/appearance/langs/zh-CN.json
++++ b/app/appearance/langs/zh-CN.json
+@@ -2852,6 +2852,10 @@
+ 	"sortByFiletree": "使用文档面板排序规则",
+ 	"tabToWindow": "移动到新窗口",
+ 	"openByNewWindow": "使用新窗口打开",
++	"focusModeActive": "聚焦",
++	"focusModeUp": "上一层",
++	"focusModeExit": "退出",
++	"focusModeHint": "点击「退出」返回全文。",
+ 	"exitFocus": "退出聚焦",
+ 	"pointExchangeSize": "积分兑换",
+ 	"panels": "面板",
+diff --git a/app/appearance/langs/zh-TW.json b/app/appearance/langs/zh-TW.json
+index 1b25c7d..edadcdc 100644
+--- a/app/appearance/langs/zh-TW.json
++++ b/app/appearance/langs/zh-TW.json
+@@ -2852,6 +2852,10 @@
+ 	"sortByFiletree": "使用文件面板排序規則",
+ 	"tabToWindow": "移動到新窗口",
+ 	"openByNewWindow": "使用新窗口打開",
++	"focusModeActive": "聚焦",
++	"focusModeUp": "上一層",
++	"focusModeExit": "退出",
++	"focusModeHint": "點選「退出」返回全文。",
+ 	"exitFocus": "退出聚焦",
+ 	"pointExchangeSize": "積分兌換",
+ 	"panels": "面板",
+diff --git a/app/src/assets/scss/main/_mobile.scss b/app/src/assets/scss/main/_mobile.scss
+index 30bd76c..2ad20a0 100644
+--- a/app/src/assets/scss/main/_mobile.scss
++++ b/app/src/assets/scss/main/_mobile.scss
+@@ -798,6 +798,15 @@ body.mobile-topbar--merged {
+     will-change: transform;
+   }
+ 
++  > .protyle-focus {
++    margin-top: calc(var(--mobile-topbar-height) + var(--mobile-breadcrumb-height));
++    margin-inline: max(env(safe-area-inset-left), env(safe-area-inset-right));
++  }
++
++  > .protyle-focus + .protyle-content::before {
++    height: 0;
++  }
++
+   > .protyle-content {
+     // 将正文高亮和吸顶元素限制在独立层叠上下文内，避免滚动时覆盖导航栏。
+     isolation: isolate;
+diff --git a/app/src/assets/scss/protyle/_focus.scss b/app/src/assets/scss/protyle/_focus.scss
+new file mode 100644
+index 0000000..262c29d
+--- /dev/null
++++ b/app/src/assets/scss/protyle/_focus.scss
+@@ -0,0 +1,127 @@
++.protyle-focus {
++  position: relative;
++  z-index: 5;
++  display: flex;
++  flex: none;
++  align-items: center;
++  gap: 6px;
++  min-width: 0;
++  padding: 4px 8px;
++  box-sizing: border-box;
++  background: var(--b3-theme-surface);
++  color: var(--b3-theme-on-surface);
++  font-size: 13px;
++  container-type: inline-size;
++
++  svg {
++    width: 16px;
++    height: 16px;
++    margin-inline-end: 4px;
++    vertical-align: -3px;
++    fill: currentColor;
++  }
++
++  &__status {
++    color: var(--b3-theme-primary);
++    font-weight: 600;
++    white-space: nowrap;
++  }
++
++  button {
++    min-width: 0;
++    padding: 0 6px;
++    border: 0;
++    border-radius: var(--b3-border-radius);
++    line-height: 32px;
++    background: transparent;
++    color: inherit;
++    font-size: inherit;
++    cursor: pointer;
++    white-space: nowrap;
++    overflow: hidden;
++    text-overflow: ellipsis;
++
++    &:hover {
++      background: var(--b3-list-hover);
++    }
++
++    &:focus-visible {
++      outline: 2px solid var(--b3-theme-primary);
++    }
++  }
++
++  &__path {
++    flex: 1;
++    text-align: start;
++
++    span {
++      display: inline-block;
++      max-width: 50%;
++      overflow: hidden;
++      text-overflow: ellipsis;
++      vertical-align: bottom;
++    }
++
++    &[aria-expanded="true"] {
++      white-space: normal;
++      overflow-wrap: anywhere;
++      max-height: 96px;
++      overflow-y: auto;
++      line-height: 24px;
++
++      span {
++        display: inline;
++      }
++    }
++  }
++
++  button.protyle-focus__exit {
++    flex: none;
++    margin-inline-start: auto;
++    background: var(--b3-theme-primary);
++    color: var(--b3-theme-on-primary);
++    max-width: 60%;
++  }
++
++  &__hint {
++    position: absolute;
++    top: calc(100% + 4px);
++    inset-inline-end: 8px;
++    max-width: 90%;
++    padding: 6px 10px;
++    border-radius: var(--b3-border-radius);
++    background: var(--b3-theme-on-background);
++    color: var(--b3-theme-background);
++    pointer-events: none;
++
++    &:empty {
++      display: none;
++    }
++  }
++}
++
++@container (max-width: 540px) {
++  .protyle-focus__status {
++    font-size: 0;
++
++    svg {
++      margin-inline-end: 0;
++      vertical-align: middle;
++    }
++  }
++
++  .protyle-focus__path[aria-expanded="false"] span {
++    font-size: 0;
++
++    &::after {
++      content: "…";
++      font-size: 13px;
++    }
++  }
++}
++
++@container (max-width: 270px) {
++  .protyle-focus__up {
++    display: none;
++  }
++}
+diff --git a/app/src/assets/scss/protyle/_protyle.scss b/app/src/assets/scss/protyle/_protyle.scss
+index 3f67b8e..c1f9ae2 100644
+--- a/app/src/assets/scss/protyle/_protyle.scss
++++ b/app/src/assets/scss/protyle/_protyle.scss
+@@ -1,3 +1,4 @@
++@use "focus";
+ @use "content" as *;
+ @use "toolbar" as *;
+ @use "wysiwyg" as *;
+diff --git a/app/src/boot/globalEvent/keydown.ts b/app/src/boot/globalEvent/keydown.ts
+index 4c07210..7bbd672 100644
+--- a/app/src/boot/globalEvent/keydown.ts
++++ b/app/src/boot/globalEvent/keydown.ts
+@@ -33,6 +33,7 @@ import {getDocDisplayName, getDisplayName, getNotebookName, isEncryptedBox} from
+ import {openFileById} from "../../editor/util";
+ import {getAllDocks, getAllEditor, getAllModels, getAllTabs} from "../../layout/getAll";
+ import {getDockHotkey, getDockKeymap} from "../../layout/dock/hotkey";
++import {tryExitFocusOnEscape} from "../../protyle/util/focusEscape";
+ import {getKeymapBindings} from "../../util/keymapBindings";
+ import {focusBlock, getBlockElementsByRange, selectBlocksByRange} from "../../protyle/util/selection";
+ import {focusByRange} from "../../protyle/util/selectionOffsets";
+@@ -264,7 +265,9 @@ const documentKeydown = (app: App, event: KeyboardEvent, protyle: IProtyle, rang
+         event.preventDefault();
+         return true;
+     }
+-    if (matchHotKey(window.siyuan.config.keymap.editor.general.exitFocus, event)) {
++    // 单独 Esc 等菜单、弹窗和选区处理完再分派。
++    if (matchHotKey(window.siyuan.config.keymap.editor.general.exitFocus, event) &&
++        (event.key !== "Escape" || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)) {
+         event.preventDefault();
+         zoomOut({protyle, id: protyle.block.rootID, focusId: protyle.block.id});
+         return true;
+@@ -1654,6 +1657,14 @@ export const windowKeyDown = (app: App, event: KeyboardEvent) => {
+             return;
+         }
+ 
++        if (!readonlyBlockSelection && !event.repeat) {
++            const editor = getAllModels().editor.find(item => item.editor.protyle.element.contains(shortcutTarget) ||
++                (event.target === document.body && item.element === shortcutTarget));
++            if (editor?.editor.protyle.block.showAll && tryExitFocusOnEscape(editor.editor.protyle, event)) {
++                return;
++            }
++        }
++
+         // 光标在文档树等面板中，按 Esc 回到编辑器中 https://github.com/siyuan-note/siyuan/issues/4289
+         if (getSelection().rangeCount > 0) {
+             const range = getSelection().getRangeAt(0);
+diff --git a/app/src/mobile/util/keydown.ts b/app/src/mobile/util/keydown.ts
+index 1b54dca..6844c85 100644
+--- a/app/src/mobile/util/keydown.ts
++++ b/app/src/mobile/util/keydown.ts
+@@ -1,6 +1,7 @@
+ import type {App} from "../../index";
+ import {execByCommand} from "../../command/executor";
+ import {matchHotKey} from "../../protyle/util/hotKey";
++import {tryExitFocusOnEscape} from "../../protyle/util/focusEscape";
+ import {getCurrentEditor} from "../editor";
+ import {filterHotkey} from "../../boot/globalEvent/commonHotkey";
+ import {captureShortcutContext, dispatchPluginShortcut} from "../../command/shortcutRuntime";
+@@ -43,5 +44,8 @@ export const mobileKeydown = (app: App, event: KeyboardEvent) => {
+         return;
+     }
+ 
++    if (event.key === "Escape" && editor?.protyle.block.showAll && tryExitFocusOnEscape(editor.protyle, event)) {
++        return;
++    }
+     return dispatchPluginShortcut(app, event, "shortcut", () => captureShortcutContext(app, event));
+ };
+diff --git a/app/src/protyle/index.ts b/app/src/protyle/index.ts
+index 6d42595..2625548 100644
+--- a/app/src/protyle/index.ts
++++ b/app/src/protyle/index.ts
+@@ -71,7 +71,8 @@ import {syncSearchConfigHPath} from "../search/config";
+ import {sanitizeKernelHTML} from "../util/hostCapabilities";
+ import {isSupportCSSHL} from "./render/searchMarkRender";
+ import {renderAVAttribute} from "./render/av/blockAttr";
+-import {setFoldById, zoomOut} from "../menus/protyle";
++import {createFocusBar} from "./util/focusBar";
++import {enterBack, setFoldById, zoomOut} from "../menus/protyle";
+ import {setEditMode} from "./util/setEditMode";
+ import {waitForPendingTransactions} from "./util/transactionQueue";
+ import {applyViewFoldStates, invalidateViewFoldRequests} from "./util/viewFold";
+@@ -242,6 +243,7 @@ export class Protyle {
+             this.protyle.upload = new Upload();
+         }
+ 
++        this.protyle.focusBar = createFocusBar(this.protyle, enterBack, zoomOut);
+         this.init(runtimeCapabilities.lute);
+         if (runtimeCapabilities.websocket !== false && !mergedOptions.action.includes(Constants.CB_GET_HISTORY)) {
+             const reloadDocument = createPushedDocumentReload(this.protyle,
+diff --git a/app/src/protyle/util/destroy.ts b/app/src/protyle/util/destroy.ts
+index 53d6860..3e030df 100644
+--- a/app/src/protyle/util/destroy.ts
++++ b/app/src/protyle/util/destroy.ts
+@@ -27,6 +27,7 @@ export const destroy = (protyle: IProtyle) => {
+     if (!protyle) {
+         return;
+     }
++    protyle.focusBar?.remove();
+     invalidateMobileEditorSheet(protyle);
+     if (protyle.scroll) {
+         protyle.scroll.invalidateDynamicLoad(protyle);
+diff --git a/app/src/protyle/util/focusBar.test.ts b/app/src/protyle/util/focusBar.test.ts
+new file mode 100644
+index 0000000..964c0fa
+--- /dev/null
++++ b/app/src/protyle/util/focusBar.test.ts
+@@ -0,0 +1,118 @@
++import * as assert from "node:assert/strict";
++import {test} from "node:test";
++import {compileModule, evaluateModule} from "../../testSupport/loadModule";
++import {getKeymapBindings} from "../../util/keymapBindings";
++
++const compiled = compileModule("src/protyle/util/focusBar.ts");
++
++class Item extends EventTarget {
++    children: Item[] = [];
++    attrs = new Map<string, string>();
++    textContent = "";
++    removed = false;
++    hidden = false;
++    icon = "";
++    insertAdjacentHTML(_where: string, html: string) { this.icon = html; }
++    append(...items: Item[]) { this.children.push(...items); }
++    contains(item: Item) { return this.children.includes(item); }
++    setAttribute(key: string, value: string) { this.attrs.set(key, value); }
++    getAttribute(key: string) { return this.attrs.get(key); }
++    remove() { this.removed = true; }
++    click() { this.dispatchEvent(new Event("click")); }
++}
++
++const fixture = () => {
++    const calls: string[] = [];
++    const bars: Item[] = [];
++    const requests: Array<(names: string[]) => void> = [];
++    let visible: () => void;
++    let timer: () => void;
++    const api = evaluateModule<typeof import("./focusBar")>(compiled, {
++        window: {
++            siyuan: {languages: {focusModeActive: "Focused", focusModeExit: "Exit", focusModeUp: "Up", exitFocus: "Exit focus", enterBack: "Zoom out", focusModeHint: "Tip"},
++                config: {keymap: {general: {}, editor: {general: {exitFocus: {custom: "F8"}}}}}},
++            setTimeout: (fn: () => void, delay: number) => { assert.equal(delay, 3000); timer = fn; },
++            clearTimeout: () => { timer = undefined; },
++        },
++        IntersectionObserver: class {
++            constructor(callback: (entries: {isIntersecting: boolean}[]) => void) {
++                visible = () => callback([{isIntersecting: true}]);
++            }
++            observe() { visible(); }
++            disconnect() {}
++        },
++        document: {createElement: () => new Item()},
++        require: () => ({getKeymapBindings, decodeHTML: (name: string) => name, isPhablet: () => true,
++            updateHotkeyTip: (key: string) => key,
++            fetchPost: (_url: string, request: {id: string}, callback: (data: unknown) => void) => {
++                requests.push(names => callback({code: 0, data: names.map((name, i) =>
++                    ({id: i ? request.id : "root", name}))}));
++            }}),
++    });
++    const editor = {element: {closest: () => false}, disabled: true, options: {},
++        contentElement: {classList: {contains: () => false}, before: (bar: Item) => bars.push(bar)},
++        block: {showAll: true, id: "child", rootID: "root", parent2ID: "parent"}} as unknown as IProtyle;
++    editor.focusBar = api.createFocusBar(editor, (_, id) => calls.push("up " + id), options => {
++        assert.equal(options.suppressFocus, true);
++        calls.push(options.id + " " + options.focusId);
++        options.callback();
++    });
++    return {editor, calls, bars, requests, timer: () => timer, bar: editor.focusBar};
++};
++
++test("readonly focus without breadcrumbs offers both exits and a single temporary hint", () => {
++    const f = fixture();
++    assert.equal(f.bar.sync(), true);
++    f.bar.sync();
++    assert.equal(f.bars.length, 1);
++    const [, path, up, exit, tip] = f.bars[0].children;
++    assert.match(f.bars[0].children[0].icon, /#iconFocus/);
++    assert.match(up.icon, /#iconEnterBack/);
++    assert.match(exit.icon, /#iconClose/);
++    assert.equal(exit.textContent, "Exit");
++    assert.equal(up.textContent, "Up");
++    assert.equal(tip.textContent, "Tip · F8");
++    f.timer()();
++    assert.equal(tip.removed, true);
++    f.requests[0](["Document", "Item"]);
++    assert.equal(path.children.at(-1).textContent, "Item");
++    path.click();
++    assert.equal(path.getAttribute("aria-expanded"), "true");
++    up.click();
++    exit.click();
++    assert.deepEqual(f.calls, ["up child", "root child"]);
++    f.bar.remove();
++    f.bar.sync();
++    assert.equal(f.bars[1].children.length, 4);
++});
++
++test("stale breadcrumb responses, detached buttons and timers cannot affect a new focus root", () => {
++    const f = fixture();
++    f.bar.sync();
++    const old = f.bars[0];
++    f.editor.block.id = "next";
++    f.bar.sync();
++    assert.equal(f.timer(), undefined);
++    f.requests[0](["Document", "Stale"]);
++    old.children[3].click();
++    assert.equal(old.children[1].hidden, true);
++    assert.equal(f.bars[1].children[1].hidden, true);
++    assert.deepEqual(f.calls, []);
++    f.editor.block.showAll = false;
++    assert.equal(f.bar.sync(), false);
++    assert.equal(f.bar.exit(), false);
++    assert.equal(f.bars[1].removed, true);
++});
++
++test("full documents, lite editors and backlinks do not get focus controls", () => {
++    const f = fixture();
++    f.editor.block.id = "root";
++    assert.equal(f.bar.sync(), false);
++    f.editor.block.id = "item";
++    f.editor.lite = true;
++    assert.equal(f.bar.sync(), false);
++    f.editor.lite = false;
++    f.editor.options.backlinkData = [];
++    assert.equal(f.bar.sync(), false);
++    assert.equal(f.requests.length, 0);
++});
+diff --git a/app/src/protyle/util/focusBar.ts b/app/src/protyle/util/focusBar.ts
+new file mode 100644
+index 0000000..8252a7a
+--- /dev/null
++++ b/app/src/protyle/util/focusBar.ts
+@@ -0,0 +1,132 @@
++import {fetchPost} from "../../util/fetch";
++import {getKeymapBindings} from "../../util/keymapBindings";
++import {decodeHTML} from "../../util/escape";
++import {isPhablet, updateHotkeyTip} from "./compatibility";
++import type {enterBack, zoomOut} from "../../menus/protyle";
++
++export const exitBlockFocus = (protyle: IProtyle) => protyle.focusBar?.exit() ?? false;
++
++export const createFocusBar = (protyle: IProtyle, back: typeof enterBack, zoom: typeof zoomOut) => {
++    let bar: HTMLElement;
++    let currentID: string;
++    let rootID: string;
++    let hinted = false;
++    let clearHint: () => void;
++
++    const active = () => protyle.block.showAll && protyle.block.id && protyle.block.rootID &&
++        protyle.block.id !== protyle.block.rootID && !protyle.lite && !protyle.options.backlinkData &&
++        !protyle.options.history && !protyle.contentElement.classList.contains("fn__none") &&
++        !protyle.element.closest(".block__popover, [data-type='NodeBlockQueryEmbed']");
++    const current = () => bar && currentID === protyle.block.id && rootID === protyle.block.rootID && active();
++    const exit = () => {
++        if (!current()) return false;
++        zoom({
++            protyle, id: rootID, focusId: currentID, suppressFocus: isPhablet(), dataDocType: "NodeDocument",
++            callback: () => protyle.breadcrumb?.element.parentElement?.querySelector('[data-type="context"]')
++                ?.classList.add("block__icon--active"),
++        });
++        return true;
++    };
++    const remove = () => {
++        clearHint?.();
++        bar?.remove();
++        bar = undefined;
++    };
++    const sync = () => {
++        if (current()) return true;
++        remove();
++        if (!active()) return false;
++        const lang = window.siyuan.languages;
++        const keymap = window.siyuan.config.keymap;
++        const exitShortcut = getKeymapBindings(keymap.editor.general.exitFocus)[0];
++        currentID = protyle.block.id;
++        rootID = protyle.block.rootID;
++        bar = document.createElement("div");
++        bar.className = "protyle-focus";
++        bar.setAttribute("role", "group");
++        bar.setAttribute("aria-label", lang.focusModeActive);
++        const status = document.createElement("span");
++        status.className = "protyle-focus__status";
++        status.textContent = lang.focusModeActive;
++        status.insertAdjacentHTML("afterbegin", '<svg aria-hidden="true"><use href="#iconFocus"></use></svg>');
++        bar.append(status);
++        const button = (label: string, action: () => void, shortcut?: string) => {
++            const el = document.createElement("button");
++            el.type = "button";
++            el.textContent = label;
++            if (shortcut) el.title = label + " · " + updateHotkeyTip(shortcut);
++            el.addEventListener("mousedown", event => event.preventDefault());
++            el.addEventListener("click", event => {
++                event.stopPropagation();
++                if (current() && bar.contains(el)) action();
++            });
++            bar.append(el);
++            return el;
++        };
++        const path = button("", () => {
++            const expanded = path.getAttribute("aria-expanded") !== "true";
++            path.setAttribute("aria-expanded", String(expanded));
++        });
++        path.className = "protyle-focus__path";
++        path.hidden = true;
++        path.setAttribute("aria-expanded", "false");
++        if (protyle.block.parent2ID && protyle.block.parent2ID !== rootID) {
++            const up = button(lang.focusModeUp, () => back(protyle, currentID), getKeymapBindings(keymap.general.enterBack)[0]);
++            up.className = "protyle-focus__up";
++            up.setAttribute("aria-label", lang.enterBack);
++            up.insertAdjacentHTML("afterbegin", '<svg aria-hidden="true"><use href="#iconEnterBack"></use></svg>');
++        }
++        const exitButton = button(lang.focusModeExit, exit, exitShortcut);
++        exitButton.className = "protyle-focus__exit";
++        exitButton.setAttribute("aria-label", lang.exitFocus);
++        exitButton.insertAdjacentHTML("afterbegin", '<svg aria-hidden="true"><use href="#iconClose"></use></svg>');
++        protyle.contentElement.before(bar);
++
++        // One request per focus root. Moving the caret must not change the displayed path.
++        const owner = bar;
++        fetchPost("/api/block/getBlockBreadcrumb", {id: currentID, notebook: protyle.notebookId, excludeTypes: []}, response => {
++            if (owner !== bar || !current() || response.code !== 0 || !Array.isArray(response.data)) return;
++            const items: IBreadcrumb[] = response.data;
++            const end = items.findIndex(item => item.id === currentID);
++            if (end < 0) return;
++            const names = items.slice(0, end + 1).map(item => decodeHTML(item.name || lang.untitled));
++            const ancestors = document.createElement("span");
++            ancestors.textContent = names.slice(0, -1).join(" › ");
++            const target = document.createElement("strong");
++            target.setAttribute("aria-current", "location");
++            target.textContent = names[end];
++            if (end) path.append(ancestors, " › ");
++            path.append(target);
++            path.title = names.join(" › ");
++            path.hidden = false;
++        });
++        if (!hinted) {
++            const hint = document.createElement("span");
++            hint.className = "protyle-focus__hint";
++            hint.setAttribute("role", "status");
++            bar.append(hint);
++            let timer: number;
++            const visibility = new IntersectionObserver(entries => {
++                if (bar !== owner) return;
++                if (!entries[0].isIntersecting) {
++                    if (hinted) clearHint?.();
++                    return;
++                }
++                if (hinted) return;
++                hinted = true;
++                hint.textContent = lang.focusModeHint + (exitShortcut ?
++                    " · " + updateHotkeyTip(exitShortcut) : "");
++                timer = window.setTimeout(clearHint, 3000);
++            });
++            clearHint = () => {
++                visibility.disconnect();
++                window.clearTimeout(timer);
++                hint.remove();
++                clearHint = undefined;
++            };
++            visibility.observe(bar);
++        }
++        return true;
++    };
++    return {sync, exit, remove};
++};
+diff --git a/app/src/protyle/util/focusEscape.test.ts b/app/src/protyle/util/focusEscape.test.ts
+new file mode 100644
+index 0000000..52c5a58
+--- /dev/null
++++ b/app/src/protyle/util/focusEscape.test.ts
+@@ -0,0 +1,99 @@
++import * as assert from "node:assert/strict";
++import {test} from "node:test";
++import {compileModule, evaluateModule} from "../../testSupport/loadModule";
++import {getKeymapBindings, IShortcutKeymap} from "../../util/keymapBindings";
++
++const compiled = compileModule("src/protyle/util/focusEscape.ts");
++
++const fixture = () => {
++    const calls: string[] = [];
++    const hidden = () => {
++        const classes = new Set(["fn__none"]);
++        return {classList: Object.assign(classes, {contains: (name: string) => classes.has(name)})};
++    };
++    const anchorNode = {};
++    const selection = {rangeCount: 1, isCollapsed: true, anchorNode};
++    const root = {contains: (node: unknown) => node === anchorNode, querySelector: (): unknown => null};
++    const document = {body: {}, querySelector: (): unknown => null};
++    const target = {closest: (selector: string): unknown => selector === ".protyle-wysiwyg" ? root : null};
++    const event = {key: "Escape", target: target as unknown,
++        preventDefault: () => calls.push("prevent"), stopPropagation: () => calls.push("stop")};
++    const protyle = {block: {showAll: true}, wysiwyg: {element: root}, toolbar: {element: hidden(), subElement: hidden()},
++        hint: {element: hidden()}, selectElement: hidden()};
++    const general = {exitFocus: {custom: ""} as IShortcutKeymap};
++    const menu = {element: hidden()};
++    const dialogs: unknown[] = [];
++    const blockPanels: unknown[] = [];
++    const api = evaluateModule<typeof import("./focusEscape")>(compiled, {
++        document, getSelection: () => selection,
++        window: {siyuan: {config: {keymap: {editor: {general}}}, menus: {menu}, dialogs, blockPanels}},
++        require: () => ({getKeymapBindings, exitBlockFocus: (editor: unknown) => {
++            assert.equal(editor, protyle);
++            calls.push("exit");
++            return true;
++        }}),
++    });
++    const press = (changes: Partial<KeyboardEvent> = {}) => api.tryExitFocusOnEscape(protyle as unknown as IProtyle,
++        {...event, ...changes} as KeyboardEvent);
++    return {calls, press, protyle, selection, root, target, document, general, menu, dialogs, blockPanels};
++};
++
++test("Escape exits the current focused editor once, including a readonly body routed by the active tab", () => {
++    for (const body of [false, true]) {
++        const f = fixture();
++        assert.equal(f.press(body ? {target: f.document.body as HTMLElement} : {}), true);
++        assert.deepEqual(f.calls, ["exit", "prevent", "stop"]);
++    }
++});
++
++test("focus fallback respects IME, modifiers, key repeats, prior consumption and custom bindings", () => {
++    const f = fixture();
++    for (const changes of [{key: "Enter"}, {defaultPrevented: true}, {keyCode: 229}, {isComposing: true},
++        {repeat: true}, {altKey: true}, {ctrlKey: true}, {metaKey: true}, {shiftKey: true}]) {
++        assert.equal(f.press(changes), false);
++    }
++    f.general.exitFocus = {custom: "F9"};
++    assert.equal(f.press(), false);
++    f.general.exitFocus = {bindings: {version: 1, keys: ["F10"]}};
++    assert.equal(f.press(), false);
++    assert.deepEqual(f.calls, []);
++    f.general.exitFocus = {bindings: {version: 1, keys: ["F10", "Escape"]}};
++    assert.equal(f.press(), true);
++});
++
++test("Escape prioritizes selection, menus, IME tools, dialogs, input fields and other panes", () => {
++    const f = fixture();
++    for (const panel of [f.protyle.toolbar.element, f.protyle.toolbar.subElement, f.protyle.hint.element,
++        f.protyle.selectElement, f.menu.element]) {
++        panel.classList.delete("fn__none");
++        assert.equal(f.press(), false);
++        panel.classList.add("fn__none");
++    }
++    f.dialogs.push({});
++    assert.equal(f.press(), false);
++    f.dialogs.pop();
++    f.blockPanels.push({element: {getAttribute: () => "false"}});
++    assert.equal(f.press(), false);
++    f.blockPanels.pop();
++    f.document.querySelector = () => ({});
++    assert.equal(f.press(), false);
++    f.document.querySelector = () => null;
++    f.root.querySelector = () => ({});
++    assert.equal(f.press(), false);
++    f.root.querySelector = () => null;
++    f.selection.isCollapsed = false;
++    assert.equal(f.press(), false);
++    f.selection.isCollapsed = true;
++    const original = f.selection.anchorNode;
++    f.selection.anchorNode = {};
++    assert.equal(f.press(), false);
++    f.selection.anchorNode = original;
++    f.protyle.block.showAll = false;
++    assert.equal(f.press(), false);
++    f.protyle.block.showAll = true;
++    f.target.closest = selector => selector === ".protyle-wysiwyg" ? f.root : {tagName: "INPUT"};
++    assert.equal(f.press(), false);
++    f.target.closest = () => ({});
++    assert.equal(f.press(), false);
++    assert.deepEqual(f.calls, []);
++});
+diff --git a/app/src/protyle/util/focusEscape.ts b/app/src/protyle/util/focusEscape.ts
+new file mode 100644
+index 0000000..bcdf419
+--- /dev/null
++++ b/app/src/protyle/util/focusEscape.ts
+@@ -0,0 +1,38 @@
++import {getKeymapBindings} from "../../util/keymapBindings";
++import {exitBlockFocus} from "./focusBar";
++
++// 编辑区和只读窗口共用最后一级 Esc。body 事件的所属页签由窗口分派器确定。
++export const tryExitFocusOnEscape = (protyle: IProtyle, event: KeyboardEvent): boolean => {
++    if (event.key !== "Escape" || event.defaultPrevented || event.isComposing || event.keyCode === 229 ||
++        event.repeat || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || !protyle.block.showAll) {
++        return false;
++    }
++    const bindings = getKeymapBindings(window.siyuan.config.keymap.editor.general.exitFocus);
++    if (bindings.length && !bindings.includes("Escape")) {
++        return false;
++    }
++    const target = event.target as HTMLElement;
++    const root = protyle.wysiwyg.element;
++    if (target !== document.body && (target.closest(".protyle-wysiwyg") !== root ||
++        target.closest("input, textarea, select, button, [role=textbox], .av, .mindmap-view, .protyle-util, .protyle-hint"))) {
++        return false;
++    }
++    const selection = getSelection();
++    if (selection?.rangeCount && (!selection.isCollapsed || !root.contains(selection.anchorNode))) {
++        return false;
++    }
++    if (window.siyuan.dialogs.length || !window.siyuan.menus.menu.element.classList.contains("fn__none") ||
++        window.siyuan.blockPanels.some(panel => panel.element.getAttribute("data-pin") === "false") ||
++        document.querySelector(".protyle-img, .av__panel, .av__mask, #progress, #errorLog") ||
++        root.querySelector(".protyle-wysiwyg--select, .protyle-wysiwyg--select-mode") ||
++        [protyle.toolbar?.element, protyle.toolbar?.subElement, protyle.hint?.element, protyle.selectElement]
++            .some(element => element && !element.classList.contains("fn__none"))) {
++        return false;
++    }
++    if (!exitBlockFocus(protyle)) {
++        return false;
++    }
++    event.preventDefault();
++    event.stopPropagation();
++    return true;
++};
+diff --git a/app/src/protyle/util/onGet.ts b/app/src/protyle/util/onGet.ts
+index d5731fa..7aaa002 100644
+--- a/app/src/protyle/util/onGet.ts
++++ b/app/src/protyle/util/onGet.ts
+@@ -513,9 +513,10 @@ const setHTML = (options: {
+         }
+ 
+         updateBackgroundActions(protyle);
++        const hasFocusBar = protyle.focusBar?.sync();
+ 
+         if (protyle.options.render.breadcrumb) {
+-            protyle.breadcrumb.toggleExit(!options.action.includes(Constants.CB_GET_ALL));
++            protyle.breadcrumb.toggleExit(hasFocusBar || !options.action.includes(Constants.CB_GET_ALL));
+             protyle.breadcrumb.render(protyle);
+         }
+         /// #if MOBILE
+diff --git a/app/src/protyle/util/setEditMode.ts b/app/src/protyle/util/setEditMode.ts
+index 8e6da74..eb6a9e9 100644
+--- a/app/src/protyle/util/setEditMode.ts
++++ b/app/src/protyle/util/setEditMode.ts
+@@ -51,6 +51,7 @@ export const setEditMode = (protyle: IProtyle, type: TEditorMode) => {
+             protyle.breadcrumb?.element.classList.add("fn__none");
+             protyle.breadcrumb.toggleExit(true);
+         }
++        protyle.focusBar?.remove();
+         protyle.preview.render(protyle);
+         /// #if !MOBILE
+         updateOutline(getAllModels(), protyle, true);
+@@ -61,10 +62,11 @@ export const setEditMode = (protyle: IProtyle, type: TEditorMode) => {
+         }
+         protyle.preview.element.classList.add("fn__none");
+         protyle.contentElement.classList.remove("fn__none");
++        const hasFocusBar = protyle.focusBar?.sync();
+         protyle.scroll?.update(protyle);
+         if (protyle.options.render.breadcrumb) {
+             protyle.breadcrumb?.element.classList.remove("fn__none");
+-            protyle.breadcrumb.toggleExit(!protyle.block.showAll);
++            protyle.breadcrumb.toggleExit(hasFocusBar || !protyle.block.showAll);
+         }
+         /// #if !MOBILE
+         updateOutline(getAllModels(), protyle, true);
+diff --git a/app/src/protyle/wysiwyg/keydown.ts b/app/src/protyle/wysiwyg/keydown.ts
+index 0cc91f8..a8b87ab 100644
+--- a/app/src/protyle/wysiwyg/keydown.ts
++++ b/app/src/protyle/wysiwyg/keydown.ts
+@@ -5,6 +5,7 @@ import {isProtyleListItemFragment} from "../runtimeCapabilities";
+ import {toggleListMindmap} from "../render/listMindmap";
+ import {hideElements} from "../ui/hideElements";
+ import {isTabTextBoundary} from "./tabsBoundary";
++import {tryExitFocusOnEscape} from "../util/focusEscape";
+ import {handleDocumentBoundaryHotkey} from "../util/documentBoundaryHotkey";
+ import {getBlockInsertionContext} from "./blockInsertion";
+ import {isNotCtrl, isOnlyMeta, updateHotkeyTip, writeText} from "../util/compatibility";
+@@ -393,6 +394,16 @@ export const keydown = (protyle: IProtyle, editorElement: HTMLElement) => {
+             event.preventDefault();
+             return;
+         }
++        if (event.key === "Escape" && protyle.block?.showAll &&
++            (event.defaultPrevented || event.keyCode === 229 || window.siyuan.dialogs.length ||
++                document.querySelector(".protyle-img") ||
++                window.siyuan.blockPanels.some(panel => panel.element.getAttribute("data-pin") === "false"))) {
++            // 窗口层负责关闭对话框、图片预览和悬浮块。
++            return;
++        }
++        // hideElements 会在 Esc 分派前隐藏公式编辑框和浮动工具栏，保留本次按键的原始状态。
++        const dismissFocusTools = event.key === "Escape" && protyle.block?.showAll &&
++            (!protyle.toolbar.element.classList.contains("fn__none") || !protyle.toolbar.subElement.classList.contains("fn__none"));
+         hideElements(["util"], protyle);
+         if (event.shiftKey && event.key.indexOf("Arrow") > -1) {
+             // 防止连续选中的时候抖动 https://github.com/siyuan-note/insider/issues/657#issuecomment-851391217
+@@ -2005,7 +2016,7 @@ export const keydown = (protyle: IProtyle, editorElement: HTMLElement) => {
+                 if (isCrossBlock) {
+                     hideElements(["toolbar", "hint", "util", "select"], protyle);
+                     selectBlocksByRange(protyle, range);
+-                } else if (!protyle.toolbar.element.classList.contains("fn__none") ||
++                } else if (dismissFocusTools || !protyle.toolbar.element.classList.contains("fn__none") ||
+                     !protyle.hint.element.classList.contains("fn__none") ||
+                     !protyle.toolbar.subElement.classList.contains("fn__none")) {
+                     hideElements(["toolbar", "hint", "util"], protyle);
+@@ -2020,6 +2031,8 @@ export const keydown = (protyle: IProtyle, editorElement: HTMLElement) => {
+                 } else if (nodeElement.classList.contains(BLOCK_SELECTION_CLASS)) {
+                     hideElements(["select"], protyle);
+                     countBlockWord([], protyle);
++                } else if (protyle.block?.showAll && range.collapsed && tryExitFocusOnEscape(protyle, event)) {
++                    return;
+                 } else {
+                     hideElements(["select"], protyle);
+                     range.collapse(false);
+diff --git a/app/src/types/protyle.d.ts b/app/src/types/protyle.d.ts
+index e9684b5..090650a 100644
+--- a/app/src/types/protyle.d.ts
++++ b/app/src/types/protyle.d.ts
+@@ -579,6 +579,7 @@ type TTrackedRangeResult = {
+ };
+ 
+ interface IProtyle {
++    focusBar?: ReturnType<typeof import("../protyle/util/focusBar").createFocusBar>,
+     highlight: {
+         mark: Highlight
+         markHL: Highlight
