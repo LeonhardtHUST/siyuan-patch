@@ -1,245 +1,289 @@
 diff --git a/app/appearance/langs/ar.json b/app/appearance/langs/ar.json
-index 8e35be7..9e75fca 100644
+index 578111d..4d086c5 100644
 --- a/app/appearance/langs/ar.json
 +++ b/app/appearance/langs/ar.json
-@@ -1,4 +1,6 @@
- {
-+	"contentPrefetch": "الجلب المسبق للمحتوى",
-+	"contentPrefetchTip": "عند التفعيل، يتم الجلب المسبق للمحتوى المجاور في المستند الحالي وصوره المحلية أثناء القراءة لتقليل انتظار التمرير؛ معطّل افتراضيًا",
+@@ -294,6 +294,8 @@
  	"agentQuoteAdded": "أُضيف الاقتباس إلى محادثة الوكيل (${count})",
  	"saveToGallery": "حفظ في المعرض",
  	"bazaarUpdateDate": "تاريخ التحديث",
++	"contentPrefetch": "الجلب المسبق للمحتوى",
++	"contentPrefetchTip": "عند التفعيل، يتم الجلب المسبق للمحتوى المجاور في المستند الحالي وصوره المحلية أثناء القراءة لتقليل انتظار التمرير؛ معطّل افتراضيًا",
+ 	"agentQuoteText": "اقتباس النص",
+ 	"agentQuote": "اقتباس في محادثة الوكيل",
+ 	"agentContinueEditing": "المتابعة مع الوكيل",
 diff --git a/app/appearance/langs/de.json b/app/appearance/langs/de.json
-index c6b4a42..acc62c8 100644
+index 0ab482d..44765e4 100644
 --- a/app/appearance/langs/de.json
 +++ b/app/appearance/langs/de.json
-@@ -1,4 +1,6 @@
- {
-+	"contentPrefetch": "Inhalte vorab laden",
-+	"contentPrefetchTip": "Wenn aktiviert, werden beim Lesen benachbarte Inhalte des aktuellen Dokuments und deren lokale Bilder vorab geladen, um die Wartezeit beim Scrollen zu verkürzen; standardmäßig deaktiviert",
+@@ -294,6 +294,8 @@
  	"agentQuoteAdded": "Zitat zum Agenten-Chat hinzugefügt (${count})",
  	"saveToGallery": "In der Galerie speichern",
  	"bazaarUpdateDate": "Aktualisierungsdatum",
++	"contentPrefetch": "Inhalte vorab laden",
++	"contentPrefetchTip": "Wenn aktiviert, werden beim Lesen benachbarte Inhalte des aktuellen Dokuments und deren lokale Bilder vorab geladen, um die Wartezeit beim Scrollen zu verkürzen; standardmäßig deaktiviert",
+ 	"agentQuoteText": "Text zitieren",
+ 	"agentQuote": "Im Agentenchat zitieren",
+ 	"agentContinueEditing": "Im Agentenchat fortsetzen",
 diff --git a/app/appearance/langs/en.json b/app/appearance/langs/en.json
-index b93f3e1..66648f7 100644
+index dabd0ef..2e077f3 100644
 --- a/app/appearance/langs/en.json
 +++ b/app/appearance/langs/en.json
-@@ -1,4 +1,6 @@
- {
-+	"contentPrefetch": "Content prefetch",
-+	"contentPrefetchTip": "Prefetch nearby content of the current document and its local images while reading to reduce scroll loading time; off by default",
+@@ -294,6 +294,8 @@
  	"agentQuoteAdded": "Quote added to Agent Chat (${count})",
  	"saveToGallery": "Save to Gallery",
  	"bazaarUpdateDate": "Update date",
++	"contentPrefetch": "Content prefetch",
++	"contentPrefetchTip": "Prefetch nearby content of the current document and its local images while reading to reduce scroll loading time; off by default",
+ 	"agentQuoteText": "Quote text",
+ 	"agentQuote": "Quote in Agent Chat",
+ 	"agentContinueEditing": "Continue in Agent Chat",
 diff --git a/app/appearance/langs/es.json b/app/appearance/langs/es.json
-index ae4a0cc..bd02e2b 100644
+index 7469b9c..07dbc26 100644
 --- a/app/appearance/langs/es.json
 +++ b/app/appearance/langs/es.json
-@@ -1,4 +1,6 @@
- {
-+	"contentPrefetch": "Precarga de contenido",
-+	"contentPrefetchTip": "Al activarse, precarga el contenido cercano del documento actual y sus imágenes locales durante la lectura para reducir la espera al desplazarse; desactivado de forma predeterminada",
+@@ -294,6 +294,8 @@
  	"agentQuoteAdded": "Cita añadida al chat del agente (${count})",
  	"saveToGallery": "Guardar en la galería",
  	"bazaarUpdateDate": "Fecha de actualización",
++	"contentPrefetch": "Precarga de contenido",
++	"contentPrefetchTip": "Al activarse, precarga el contenido cercano del documento actual y sus imágenes locales durante la lectura para reducir la espera al desplazarse; desactivado de forma predeterminada",
+ 	"agentQuoteText": "Citar texto",
+ 	"agentQuote": "Citar en el chat del agente",
+ 	"agentContinueEditing": "Continuar en el chat del agente",
 diff --git a/app/appearance/langs/fr.json b/app/appearance/langs/fr.json
-index bc50e6e..61c255b 100644
+index 01c0777..32224c9 100644
 --- a/app/appearance/langs/fr.json
 +++ b/app/appearance/langs/fr.json
-@@ -1,4 +1,6 @@
- {
-+	"contentPrefetch": "Préchargement du contenu",
-+	"contentPrefetchTip": "Une fois activé, précharge le contenu voisin du document actuel et ses images locales pendant la lecture afin de réduire l’attente lors du défilement ; désactivé par défaut",
+@@ -294,6 +294,8 @@
  	"agentQuoteAdded": "Citation ajoutée à la conversation avec l’agent (${count})",
  	"saveToGallery": "Enregistrer dans la galerie",
  	"bazaarUpdateDate": "Date de mise à jour",
++	"contentPrefetch": "Préchargement du contenu",
++	"contentPrefetchTip": "Une fois activé, précharge le contenu voisin du document actuel et ses images locales pendant la lecture afin de réduire l’attente lors du défilement ; désactivé par défaut",
+ 	"agentQuoteText": "Citer le texte",
+ 	"agentQuote": "Citer dans la conversation de l’agent",
+ 	"agentContinueEditing": "Continuer avec l’agent",
 diff --git a/app/appearance/langs/he.json b/app/appearance/langs/he.json
-index 8f1b9e0..5bb03d6 100644
+index 111cb74..fdbcc24 100644
 --- a/app/appearance/langs/he.json
 +++ b/app/appearance/langs/he.json
-@@ -1,4 +1,6 @@
- {
-+	"contentPrefetch": "טעינה מוקדמת של תוכן",
-+	"contentPrefetchTip": "כאשר מופעל, נטענים מראש תוכן סמוך במסמך הנוכחי והתמונות המקומיות שבו בזמן הקריאה כדי לקצר את ההמתנה בגלילה; מושבת כברירת מחדל",
+@@ -294,6 +294,8 @@
  	"agentQuoteAdded": "הציטוט נוסף לצ׳אט עם הסוכן (${count})",
  	"saveToGallery": "שמירה בגלריה",
  	"bazaarUpdateDate": "תאריך עדכון",
++	"contentPrefetch": "טעינה מוקדמת של תוכן",
++	"contentPrefetchTip": "כאשר מופעל, נטענים מראש תוכן סמוך במסמך הנוכחי והתמונות המקומיות שבו בזמן הקריאה כדי לקצר את ההמתנה בגלילה; מושבת כברירת מחדל",
+ 	"agentQuoteText": "צטט טקסט",
+ 	"agentQuote": "ציטוט בשיחת הסוכן",
+ 	"agentContinueEditing": "המשך בשיחת הסוכן",
 diff --git a/app/appearance/langs/hi.json b/app/appearance/langs/hi.json
-index ee205b9..a8491ec 100644
+index 733c384..7e4a793 100644
 --- a/app/appearance/langs/hi.json
 +++ b/app/appearance/langs/hi.json
-@@ -1,4 +1,6 @@
- {
-+	"contentPrefetch": "सामग्री प्रीफ़ेच",
-+	"contentPrefetchTip": "सक्षम होने पर पढ़ते समय वर्तमान दस्तावेज़ की निकटवर्ती सामग्री और उसकी स्थानीय छवियाँ पहले से लोड की जाती हैं ताकि स्क्रॉल करते समय प्रतीक्षा कम हो; डिफ़ॉल्ट रूप से बंद",
+@@ -294,6 +294,8 @@
  	"agentQuoteAdded": "एजेंट चैट में उद्धरण जोड़ा गया (${count})",
  	"saveToGallery": "गैलरी में सहेजें",
  	"bazaarUpdateDate": "अपडेट की तारीख",
++	"contentPrefetch": "सामग्री प्रीफ़ेच",
++	"contentPrefetchTip": "सक्षम होने पर पढ़ते समय वर्तमान दस्तावेज़ की निकटवर्ती सामग्री और उसकी स्थानीय छवियाँ पहले से लोड की जाती हैं ताकि स्क्रॉल करते समय प्रतीक्षा कम हो; डिफ़ॉल्ट रूप से बंद",
+ 	"agentQuoteText": "पाठ उद्धृत करें",
+ 	"agentQuote": "एजेंट चैट में उद्धृत करें",
+ 	"agentContinueEditing": "एजेंट चैट में जारी रखें",
 diff --git a/app/appearance/langs/id.json b/app/appearance/langs/id.json
-index 30d0a72..49234b3 100644
+index 179a168..5fea3a9 100644
 --- a/app/appearance/langs/id.json
 +++ b/app/appearance/langs/id.json
-@@ -1,4 +1,6 @@
- {
-+	"contentPrefetch": "Pramuat konten",
-+	"contentPrefetchTip": "Saat diaktifkan, konten di sekitar dokumen saat ini dan gambar lokalnya dimuat terlebih dahulu selama membaca untuk mengurangi waktu tunggu saat menggulir; nonaktif secara default",
+@@ -294,6 +294,8 @@
  	"agentQuoteAdded": "Kutipan ditambahkan ke percakapan agen (${count})",
  	"saveToGallery": "Simpan ke Galeri",
  	"bazaarUpdateDate": "Tanggal Pembaruan",
++	"contentPrefetch": "Pramuat konten",
++	"contentPrefetchTip": "Saat diaktifkan, konten di sekitar dokumen saat ini dan gambar lokalnya dimuat terlebih dahulu selama membaca untuk mengurangi waktu tunggu saat menggulir; nonaktif secara default",
+ 	"agentQuoteText": "Kutip teks",
+ 	"agentQuote": "Kutip dalam percakapan agen",
+ 	"agentContinueEditing": "Lanjutkan di percakapan agen",
 diff --git a/app/appearance/langs/it.json b/app/appearance/langs/it.json
-index a4e8d18..6883de8 100644
+index c43ed48..6275435 100644
 --- a/app/appearance/langs/it.json
 +++ b/app/appearance/langs/it.json
-@@ -1,4 +1,6 @@
- {
-+	"contentPrefetch": "Precaricamento dei contenuti",
-+	"contentPrefetchTip": "Se attivato, precarica i contenuti vicini del documento corrente e le relative immagini locali durante la lettura per ridurre l’attesa dello scorrimento; disattivato per impostazione predefinita",
+@@ -294,6 +294,8 @@
  	"agentQuoteAdded": "Citazione aggiunta alla chat con l’agente (${count})",
  	"saveToGallery": "Salva nella galleria",
  	"bazaarUpdateDate": "Data di aggiornamento",
++	"contentPrefetch": "Precaricamento dei contenuti",
++	"contentPrefetchTip": "Se attivato, precarica i contenuti vicini del documento corrente e le relative immagini locali durante la lettura per ridurre l’attesa dello scorrimento; disattivato per impostazione predefinita",
+ 	"agentQuoteText": "Cita testo",
+ 	"agentQuote": "Cita nella chat dell’agente",
+ 	"agentContinueEditing": "Continua nella chat dell’agente",
 diff --git a/app/appearance/langs/ja.json b/app/appearance/langs/ja.json
-index 208e53a..c55d545 100644
+index 1b62352..1d8287a 100644
 --- a/app/appearance/langs/ja.json
 +++ b/app/appearance/langs/ja.json
-@@ -1,4 +1,6 @@
- {
-+	"contentPrefetch": "コンテンツの先読み",
-+	"contentPrefetchTip": "有効にすると、閲覧中に現在のドキュメントの近接する内容とそのローカル画像を先読みし、スクロール時の待ち時間を短縮します。既定では無効",
+@@ -294,6 +294,8 @@
  	"agentQuoteAdded": "エージェントのチャットに引用を追加しました（${count} 件）",
  	"saveToGallery": "ギャラリーに保存",
  	"bazaarUpdateDate": "更新日",
++	"contentPrefetch": "コンテンツの先読み",
++	"contentPrefetchTip": "有効にすると、閲覧中に現在のドキュメントの近接する内容とそのローカル画像を先読みし、スクロール時の待ち時間を短縮します。既定では無効",
+ 	"agentQuoteText": "テキストを引用",
+ 	"agentQuote": "エージェントに引用",
+ 	"agentContinueEditing": "エージェントで続ける",
 diff --git a/app/appearance/langs/ko.json b/app/appearance/langs/ko.json
-index 332afae..fe779f0 100644
+index c9c9ae5..68850d6 100644
 --- a/app/appearance/langs/ko.json
 +++ b/app/appearance/langs/ko.json
-@@ -1,4 +1,6 @@
- {
-+	"contentPrefetch": "콘텐츠 미리 가져오기",
-+	"contentPrefetchTip": "활성화하면 읽는 동안 현재 문서 주변 콘텐츠와 로컬 이미지를 미리 가져와 스크롤 대기 시간을 줄입니다. 기본값은 꺼짐",
+@@ -294,6 +294,8 @@
  	"agentQuoteAdded": "에이전트 대화에 인용을 추가했습니다(${count}개)",
  	"saveToGallery": "갤러리에 저장",
  	"bazaarUpdateDate": "업데이트 날짜",
++	"contentPrefetch": "콘텐츠 미리 가져오기",
++	"contentPrefetchTip": "활성화하면 읽는 동안 현재 문서 주변 콘텐츠와 로컬 이미지를 미리 가져와 스크롤 대기 시간을 줄입니다. 기본값은 꺼짐",
+ 	"agentQuoteText": "텍스트 인용",
+ 	"agentQuote": "에이전트 대화에 인용",
+ 	"agentContinueEditing": "에이전트에서 계속",
 diff --git a/app/appearance/langs/nl.json b/app/appearance/langs/nl.json
-index 8902405..c285a06 100644
+index 8918840..6b2eea9 100644
 --- a/app/appearance/langs/nl.json
 +++ b/app/appearance/langs/nl.json
-@@ -1,4 +1,6 @@
- {
-+	"contentPrefetch": "Inhoud vooraf laden",
-+	"contentPrefetchTip": "Indien ingeschakeld worden tijdens het lezen nabije inhoud van het huidige document en de bijbehorende lokale afbeeldingen vooraf geladen om de wachttijd bij scrollen te verkorten; standaard uitgeschakeld",
+@@ -294,6 +294,8 @@
  	"agentQuoteAdded": "Citaat aan agentchat toegevoegd (${count})",
  	"saveToGallery": "Opslaan in galerij",
  	"bazaarUpdateDate": "Bijgewerkt op",
++	"contentPrefetch": "Inhoud vooraf laden",
++	"contentPrefetchTip": "Indien ingeschakeld worden tijdens het lezen nabije inhoud van het huidige document en de bijbehorende lokale afbeeldingen vooraf geladen om de wachttijd bij scrollen te verkorten; standaard uitgeschakeld",
+ 	"agentQuoteText": "Tekst citeren",
+ 	"agentQuote": "Citeren in de agentchat",
+ 	"agentContinueEditing": "Doorgaan in de agentchat",
 diff --git a/app/appearance/langs/pl.json b/app/appearance/langs/pl.json
-index 6781725..ee528df 100644
+index 6078f5d..be79b95 100644
 --- a/app/appearance/langs/pl.json
 +++ b/app/appearance/langs/pl.json
-@@ -1,4 +1,6 @@
- {
-+	"contentPrefetch": "Wstępne wczytywanie treści",
-+	"contentPrefetchTip": "Po włączeniu podczas czytania wstępnie wczytywana jest sąsiednia treść bieżącego dokumentu i jej lokalne obrazy, aby skrócić oczekiwanie na przewijanie; domyślnie wyłączone",
+@@ -294,6 +294,8 @@
  	"agentQuoteAdded": "Dodano cytat do czatu z agentem (${count})",
  	"saveToGallery": "Zapisz w galerii",
  	"bazaarUpdateDate": "Data aktualizacji",
++	"contentPrefetch": "Wstępne wczytywanie treści",
++	"contentPrefetchTip": "Po włączeniu podczas czytania wstępnie wczytywana jest sąsiednia treść bieżącego dokumentu i jej lokalne obrazy, aby skrócić oczekiwanie na przewijanie; domyślnie wyłączone",
+ 	"agentQuoteText": "Cytuj tekst",
+ 	"agentQuote": "Zacytuj na czacie z agentem",
+ 	"agentContinueEditing": "Kontynuuj na czacie z agentem",
 diff --git a/app/appearance/langs/pt-BR.json b/app/appearance/langs/pt-BR.json
-index 97b716c..4a0d4aa 100644
+index f6d3465..199a7e2 100644
 --- a/app/appearance/langs/pt-BR.json
 +++ b/app/appearance/langs/pt-BR.json
-@@ -1,4 +1,6 @@
- {
-+	"contentPrefetch": "Pré-carregamento de conteúdo",
-+	"contentPrefetchTip": "Quando ativado, pré-carrega o conteúdo próximo do documento atual e suas imagens locais durante a leitura para reduzir a espera ao rolar; desativado por padrão",
+@@ -294,6 +294,8 @@
  	"agentQuoteAdded": "Citação adicionada à conversa com o agente (${count})",
  	"saveToGallery": "Salvar na galeria",
  	"bazaarUpdateDate": "Data da atualização",
++	"contentPrefetch": "Pré-carregamento de conteúdo",
++	"contentPrefetchTip": "Quando ativado, pré-carrega o conteúdo próximo do documento atual e suas imagens locais durante a leitura para reduzir a espera ao rolar; desativado por padrão",
+ 	"agentQuoteText": "Citar texto",
+ 	"agentQuote": "Citar na conversa com o agente",
+ 	"agentContinueEditing": "Continuar na conversa com o agente",
 diff --git a/app/appearance/langs/ru.json b/app/appearance/langs/ru.json
-index c04f734..ec586dd 100644
+index 4891281..34a2c0c 100644
 --- a/app/appearance/langs/ru.json
 +++ b/app/appearance/langs/ru.json
-@@ -1,4 +1,6 @@
- {
-+	"contentPrefetch": "Предзагрузка содержимого",
-+	"contentPrefetchTip": "Если включено, при чтении предварительно загружается соседнее содержимое текущего документа и его локальные изображения, чтобы сократить ожидание при прокрутке; по умолчанию выключено",
+@@ -294,6 +294,8 @@
  	"agentQuoteAdded": "Цитата добавлена в чат с агентом (${count})",
  	"saveToGallery": "Сохранить в галерею",
  	"bazaarUpdateDate": "Дата обновления",
++	"contentPrefetch": "Предзагрузка содержимого",
++	"contentPrefetchTip": "Если включено, при чтении предварительно загружается соседнее содержимое текущего документа и его локальные изображения, чтобы сократить ожидание при прокрутке; по умолчанию выключено",
+ 	"agentQuoteText": "Цитировать текст",
+ 	"agentQuote": "Процитировать в чате с агентом",
+ 	"agentContinueEditing": "Продолжить в чате с агентом",
 diff --git a/app/appearance/langs/sk.json b/app/appearance/langs/sk.json
-index d21b9ab..7bab3b8 100644
+index 02987af..b8f9032 100644
 --- a/app/appearance/langs/sk.json
 +++ b/app/appearance/langs/sk.json
-@@ -1,4 +1,6 @@
- {
-+	"contentPrefetch": "Predbežné načítanie obsahu",
-+	"contentPrefetchTip": "Po zapnutí sa pri čítaní predbežne načítava susedný obsah aktuálneho dokumentu a jeho lokálne obrázky, aby sa skrátilo čakanie pri posúvaní; predvolene vypnuté",
+@@ -294,6 +294,8 @@
  	"agentQuoteAdded": "Citát bol pridaný do chatu s agentom (${count})",
  	"saveToGallery": "Uložiť do galérie",
  	"bazaarUpdateDate": "Dátum aktualizácie",
++	"contentPrefetch": "Predbežné načítanie obsahu",
++	"contentPrefetchTip": "Po zapnutí sa pri čítaní predbežne načítava susedný obsah aktuálneho dokumentu a jeho lokálne obrázky, aby sa skrátilo čakanie pri posúvaní; predvolene vypnuté",
+ 	"agentQuoteText": "Citovať text",
+ 	"agentQuote": "Citovať v chate s agentom",
+ 	"agentContinueEditing": "Pokračovať v chate s agentom",
 diff --git a/app/appearance/langs/sr.json b/app/appearance/langs/sr.json
-index 44a88dc..e02d747 100644
+index 7a5cb71..91d91f6 100644
 --- a/app/appearance/langs/sr.json
 +++ b/app/appearance/langs/sr.json
-@@ -1,4 +1,6 @@
- {
-+	"contentPrefetch": "Учитавање садржаја унапред",
-+	"contentPrefetchTip": "Када је укључено, током читања се унапред учитава оближњи садржај тренутног документа и његове локалне слике ради краћег чекања при померању; подразумевано искључено",
+@@ -294,6 +294,8 @@
  	"agentQuoteAdded": "Цитат је додат у разговор са агентом (${count})",
  	"saveToGallery": "Сачувај у галерију",
  	"bazaarUpdateDate": "Datum ažuriranja",
++	"contentPrefetch": "Учитавање садржаја унапред",
++	"contentPrefetchTip": "Када је укључено, током читања се унапред учитава оближњи садржај тренутног документа и његове локалне слике ради краћег чекања при померању; подразумевано искључено",
+ 	"agentQuoteText": "Цитирај текст",
+ 	"agentQuote": "Цитирај у разговору са агентом",
+ 	"agentContinueEditing": "Настави разговор са агентом",
 diff --git a/app/appearance/langs/th.json b/app/appearance/langs/th.json
-index 99c4f7b..506ab09 100644
+index 0ea9e5d..af23590 100644
 --- a/app/appearance/langs/th.json
 +++ b/app/appearance/langs/th.json
-@@ -1,4 +1,6 @@
- {
-+	"contentPrefetch": "โหลดเนื้อหาล่วงหน้า",
-+	"contentPrefetchTip": "เมื่อเปิดใช้งาน ระบบจะโหลดเนื้อหาใกล้เคียงของเอกสารปัจจุบันและรูปภาพในเครื่องล่วงหน้าระหว่างการอ่าน เพื่อลดระยะเวลารอเมื่อเลื่อนหน้า ปิดเป็นค่าเริ่มต้น",
+@@ -294,6 +294,8 @@
  	"agentQuoteAdded": "เพิ่มข้อความอ้างอิงในแชตกับเอเจนต์แล้ว (${count} รายการ)",
  	"saveToGallery": "บันทึกลงในแกลเลอรี",
  	"bazaarUpdateDate": "วันที่อัปเดต",
++	"contentPrefetch": "โหลดเนื้อหาล่วงหน้า",
++	"contentPrefetchTip": "เมื่อเปิดใช้งาน ระบบจะโหลดเนื้อหาใกล้เคียงของเอกสารปัจจุบันและรูปภาพในเครื่องล่วงหน้าระหว่างการอ่าน เพื่อลดระยะเวลารอเมื่อเลื่อนหน้า ปิดเป็นค่าเริ่มต้น",
+ 	"agentQuoteText": "อ้างอิงข้อความ",
+ 	"agentQuote": "อ้างข้อความในแชตเอเจนต์",
+ 	"agentContinueEditing": "ดำเนินการต่อในแชตเอเจนต์",
 diff --git a/app/appearance/langs/tr.json b/app/appearance/langs/tr.json
-index 35babff..2012957 100644
+index f57c0fb..df4a4bd 100644
 --- a/app/appearance/langs/tr.json
 +++ b/app/appearance/langs/tr.json
-@@ -1,4 +1,6 @@
- {
-+	"contentPrefetch": "İçerik ön yükleme",
-+	"contentPrefetchTip": "Etkinleştirildiğinde, kaydırma beklemesini azaltmak için okuma sırasında geçerli belgenin yakınındaki içeriği ve yerel görsellerini önceden yükler; varsayılan olarak kapalı",
+@@ -294,6 +294,8 @@
  	"agentQuoteAdded": "Aracı sohbetine alıntı eklendi (${count})",
  	"saveToGallery": "Galeriye kaydet",
  	"bazaarUpdateDate": "Güncelleme tarihi",
++	"contentPrefetch": "İçerik ön yükleme",
++	"contentPrefetchTip": "Etkinleştirildiğinde, kaydırma beklemesini azaltmak için okuma sırasında geçerli belgenin yakınındaki içeriği ve yerel görsellerini önceden yükler; varsayılan olarak kapalı",
+ 	"agentQuoteText": "Metni alıntıla",
+ 	"agentQuote": "Aracı sohbetinde alıntıla",
+ 	"agentContinueEditing": "Aracı sohbetinde devam et",
 diff --git a/app/appearance/langs/uk.json b/app/appearance/langs/uk.json
-index 49e9a68..e33c4e9 100644
+index fd1a30b..baaf442 100644
 --- a/app/appearance/langs/uk.json
 +++ b/app/appearance/langs/uk.json
-@@ -1,4 +1,6 @@
- {
-+	"contentPrefetch": "Попереднє завантаження вмісту",
-+	"contentPrefetchTip": "Якщо ввімкнено, під час читання попередньо завантажується сусідній вміст поточного документа та його локальні зображення, щоб скоротити очікування під час прокручування; типово вимкнено",
+@@ -294,6 +294,8 @@
  	"agentQuoteAdded": "Цитату додано до чату з агентом (${count})",
  	"saveToGallery": "Зберегти в галерею",
  	"bazaarUpdateDate": "Дата оновлення",
++	"contentPrefetch": "Попереднє завантаження вмісту",
++	"contentPrefetchTip": "Якщо ввімкнено, під час читання попередньо завантажується сусідній вміст поточного документа та його локальні зображення, щоб скоротити очікування під час прокручування; типово вимкнено",
+ 	"agentQuoteText": "Цитувати текст",
+ 	"agentQuote": "Процитувати в чаті з агентом",
+ 	"agentContinueEditing": "Продовжити в чаті з агентом",
 diff --git a/app/appearance/langs/zh-CN.json b/app/appearance/langs/zh-CN.json
-index 5ecf122..023034b 100644
+index cbec840..17e047d 100644
 --- a/app/appearance/langs/zh-CN.json
 +++ b/app/appearance/langs/zh-CN.json
-@@ -1,4 +1,6 @@
- {
-+	"contentPrefetch": "内容预取",
-+	"contentPrefetchTip": "开启后阅读时预取当前文档邻近内容及其中本地图片，减少滚动加载等待；默认关闭",
+@@ -294,6 +294,8 @@
  	"agentQuoteAdded": "已引用到智能体（${count} 条）",
  	"saveToGallery": "保存到相册",
  	"bazaarUpdateDate": "更新日期",
++	"contentPrefetch": "内容预取",
++	"contentPrefetchTip": "开启后阅读时预取当前文档邻近内容及其中本地图片，减少滚动加载等待；默认关闭",
+ 	"agentQuoteText": "引用文本",
+ 	"agentQuote": "引用到智能体",
+ 	"agentContinueEditing": "在智能体中继续",
 diff --git a/app/appearance/langs/zh-TW.json b/app/appearance/langs/zh-TW.json
-index a5629f6..b8f9759 100644
+index 7877a71..1b25c7d 100644
 --- a/app/appearance/langs/zh-TW.json
 +++ b/app/appearance/langs/zh-TW.json
-@@ -1,4 +1,6 @@
- {
-+	"contentPrefetch": "內容預取",
-+	"contentPrefetchTip": "開啟後閱讀時預取目前文件鄰近內容及其中本機圖片，減少捲動載入等待；預設關閉",
+@@ -294,6 +294,8 @@
  	"agentQuoteAdded": "已引用到智能體（${count} 則）",
  	"saveToGallery": "儲存到相簿",
  	"bazaarUpdateDate": "更新日期",
++	"contentPrefetch": "內容預取",
++	"contentPrefetchTip": "開啟後閱讀時預取目前文件鄰近內容及其中本機圖片，減少捲動載入等待；預設關閉",
+ 	"agentQuoteText": "引用文字",
+ 	"agentQuote": "引用到智能體",
+ 	"agentContinueEditing": "在智能體中繼續",
 diff --git a/app/guide/20210808180117-6v0mkxr/20230405172236-pg3l9eu.sy b/app/guide/20210808180117-6v0mkxr/20230405172236-pg3l9eu.sy
 index afdb9f6..e875672 100644
 --- a/app/guide/20210808180117-6v0mkxr/20230405172236-pg3l9eu.sy
@@ -425,7 +469,7 @@ index c6685a6..b093f93 100644
      let hook: () => void;
      let pending: Promise<void> = Promise.resolve();
 diff --git a/app/src/protyle/header/documentTitleDialog.test.ts b/app/src/protyle/header/documentTitleDialog.test.ts
-index ac66a31..faf439f 100644
+index 0cc149b..82e656a 100644
 --- a/app/src/protyle/header/documentTitleDialog.test.ts
 +++ b/app/src/protyle/header/documentTitleDialog.test.ts
 @@ -532,6 +532,7 @@ for (const mobile of [false, true]) {
@@ -434,8 +478,8 @@ index ac66a31..faf439f 100644
              shouldReloadForEmbedConversion: () => false, handleViewFoldSourceOperation: () => false,
 +            invalidateContentPrefetchFor: () => {},
              invalidateTrackedRangesByOperations() {}, invalidateViewFoldRequests() {}, escapeHtmlTextAndAttr: (value: string) => value,
+             renderFlashcardV2Badge() {},
              getBlockSelectionStatusIDs: (): string[] => [], isUndoViewportPreserved: () => false, applyViewFoldStates() {},
-             queueHeadingNumberRefresh() {}, refreshHeadingFoldIndicators() {}, shouldReloadForHeadingBatch: () => false,
 diff --git a/app/src/protyle/index.ts b/app/src/protyle/index.ts
 index 51af361..7c80948 100644
 --- a/app/src/protyle/index.ts
@@ -2210,11 +2254,11 @@ index 45f441a..f7367b4 100644
                  document,
                  window: {siyuan: {mobile: {}, menus: {menu: {remove() {}}}}},
 diff --git a/app/src/protyle/wysiwyg/transactionImageDisplay.test.ts b/app/src/protyle/wysiwyg/transactionImageDisplay.test.ts
-index 7d0d5eb..382c09a 100644
+index a5bbb44..82f6565 100644
 --- a/app/src/protyle/wysiwyg/transactionImageDisplay.test.ts
 +++ b/app/src/protyle/wysiwyg/transactionImageDisplay.test.ts
-@@ -26,6 +26,7 @@ const browserCases = (transactionSource: string, displaySource: string, luteSour
-     let queued = 0;
+@@ -31,6 +31,7 @@ const browserCases = (transactionSource: string, displaySource: string, luteSour
+     let rendered: Element;
      const identity = (html: string) => html;
      const dependencies = {
 +        invalidateContentPrefetchFor: (): void => undefined,
@@ -2234,31 +2278,31 @@ index deebaaf..291bd43 100644
          getTagRemovalChanges: (): [] => [],
          hasReferenceRemoval: () => false,
 diff --git a/app/src/types/api/index.d.ts b/app/src/types/api/index.d.ts
-index 00625d6..bbc9c5b 100644
+index 3490173..40a4a64 100644
 --- a/app/src/types/api/index.d.ts
 +++ b/app/src/types/api/index.d.ts
-@@ -2156,7 +2156,7 @@ export type SetCriterionRequestInput = { "criterion": CriterionInput | null; };
+@@ -2536,7 +2536,7 @@ export type SetCriterionRequestInput = { "criterion": CriterionInput | null; };
  
  export type SetDatabaseBlockViewRequestInput = { "avID": string; "id": string; "viewID": string; };
  
--export type SetEditorRequestInput = { "allowHTMLBLockScript"?: boolean | null; "allowSVGScript"?: boolean | null; "assetOpen"?: SettingAssetOpenInput | null; "autoCloseRefBrackets"?: boolean | null; "autoDirection"?: boolean | null; "backlinkBlockSort"?: number | null; "backlinkContainChildren"?: boolean | null; "backlinkExpandCount"?: number | null; "backlinkGlobalSort"?: number | null; "backlinkHideReference"?: boolean | null; "backlinkMentionExclude"?: string | null; "backlinkShowBottom"?: boolean | null; "backlinkSort"?: number | null; "backmentionExpandCount"?: number | null; "backmentionSort"?: number | null; "blockGutterMode"?: boolean | null; "blockRefDynamicAnchorTextMaxLen"?: number | null; "checkBlockRef"?: boolean | null; "codeFontFamilies"?: Array<SettingEditorFontInput | null> | null; "codeLigatures"?: boolean | null; "codeLineWrap"?: boolean | null; "codeSyntaxHighlightLineNum"?: boolean | null; "codeTabSpaces"?: number | null; "cursorSurroundingLines"?: number | null; "databaseAttrClickMode"?: number | null; "databaseAttrHideEmpty"?: boolean | null; "databaseAttrLayout"?: number | null; "databaseAttrShow"?: boolean | null; "databaseAttrUseTabs"?: boolean | null; "databaseAttrViewMode"?: number | null; "databaseShowIcon"?: boolean | null; "databaseShowRelationIcon"?: boolean | null; "displayBookmarkIcon"?: boolean | null; "displayImgAlt"?: boolean | null; "displayImgName"?: boolean | null; "displayNetImgMark"?: boolean | null; "dragHTMLFileToIframe"?: boolean | null; "dynamicLoadBlocks"?: number | null; "embedBlockBreadcrumb"?: boolean | null; "embedBlockBreadcrumbParentPath"?: boolean | null; "emoji"?: Array<string> | null; "floatWindowDelay"?: number | null; "floatWindowMode"?: number | null; "fontFamilies"?: Array<SettingEditorFontInput | null> | null; "fontFamily"?: string | null; "fontFamilyDisplay"?: string | null; "fontSize"?: number | null; "fontSizeScrollZoom"?: boolean | null; "fontWeight"?: number | null; "fullWidth"?: boolean | null; "generateHistoryInterval"?: number | null; "globalBreadcrumb"?: boolean | null; "hashTagSearch"?: boolean | null; "headingEmbedMode"?: number | null; "headingNumber"?: boolean | null; "headingNumberFormat"?: string | null; "hideBreadcrumbIcons"?: boolean | null; "historyRetentionDays"?: number | null; "justify"?: boolean | null; "katexMacros"?: string | null; "keepLoadedContent"?: boolean | null; "listItemDotNumberClickFocus"?: boolean | null; "listLogicalOutdent"?: boolean | null; "markdown"?: SettingMarkdownInput | null; "mathDelimiterCompatibility"?: boolean | null; "onlySearchForDoc"?: boolean | null; "pageScrollButtons"?: boolean | null; "pasteURLAutoConvert"?: boolean | null; "plantUMLServePath"?: string | null; "readOnly"?: boolean | null; "rtl"?: boolean | null; "spellcheck"?: boolean | null; "spellcheckLanguages"?: Array<string> | null; "virtualBlockRef"?: boolean | null; "virtualBlockRefExclude"?: string | null; "virtualBlockRefInclude"?: string | null; };
-+export type SetEditorRequestInput = { "allowHTMLBLockScript"?: boolean | null; "allowSVGScript"?: boolean | null; "assetOpen"?: SettingAssetOpenInput | null; "autoCloseRefBrackets"?: boolean | null; "autoDirection"?: boolean | null; "backlinkBlockSort"?: number | null; "backlinkContainChildren"?: boolean | null; "backlinkExpandCount"?: number | null; "backlinkGlobalSort"?: number | null; "backlinkHideReference"?: boolean | null; "backlinkMentionExclude"?: string | null; "backlinkShowBottom"?: boolean | null; "backlinkSort"?: number | null; "backmentionExpandCount"?: number | null; "backmentionSort"?: number | null; "blockGutterMode"?: boolean | null; "blockRefDynamicAnchorTextMaxLen"?: number | null; "checkBlockRef"?: boolean | null; "codeFontFamilies"?: Array<SettingEditorFontInput | null> | null; "codeLigatures"?: boolean | null; "codeLineWrap"?: boolean | null; "codeSyntaxHighlightLineNum"?: boolean | null; "codeTabSpaces"?: number | null; "contentPrefetch"?: boolean | null; "cursorSurroundingLines"?: number | null; "databaseAttrClickMode"?: number | null; "databaseAttrHideEmpty"?: boolean | null; "databaseAttrLayout"?: number | null; "databaseAttrShow"?: boolean | null; "databaseAttrUseTabs"?: boolean | null; "databaseAttrViewMode"?: number | null; "databaseShowIcon"?: boolean | null; "databaseShowRelationIcon"?: boolean | null; "displayBookmarkIcon"?: boolean | null; "displayImgAlt"?: boolean | null; "displayImgName"?: boolean | null; "displayNetImgMark"?: boolean | null; "dragHTMLFileToIframe"?: boolean | null; "dynamicLoadBlocks"?: number | null; "embedBlockBreadcrumb"?: boolean | null; "embedBlockBreadcrumbParentPath"?: boolean | null; "emoji"?: Array<string> | null; "floatWindowDelay"?: number | null; "floatWindowMode"?: number | null; "fontFamilies"?: Array<SettingEditorFontInput | null> | null; "fontFamily"?: string | null; "fontFamilyDisplay"?: string | null; "fontSize"?: number | null; "fontSizeScrollZoom"?: boolean | null; "fontWeight"?: number | null; "fullWidth"?: boolean | null; "generateHistoryInterval"?: number | null; "globalBreadcrumb"?: boolean | null; "hashTagSearch"?: boolean | null; "headingEmbedMode"?: number | null; "headingNumber"?: boolean | null; "headingNumberFormat"?: string | null; "hideBreadcrumbIcons"?: boolean | null; "historyRetentionDays"?: number | null; "justify"?: boolean | null; "katexMacros"?: string | null; "keepLoadedContent"?: boolean | null; "listItemDotNumberClickFocus"?: boolean | null; "listLogicalOutdent"?: boolean | null; "markdown"?: SettingMarkdownInput | null; "mathDelimiterCompatibility"?: boolean | null; "onlySearchForDoc"?: boolean | null; "pageScrollButtons"?: boolean | null; "pasteURLAutoConvert"?: boolean | null; "plantUMLServePath"?: string | null; "readOnly"?: boolean | null; "rtl"?: boolean | null; "spellcheck"?: boolean | null; "spellcheckLanguages"?: Array<string> | null; "virtualBlockRef"?: boolean | null; "virtualBlockRefExclude"?: string | null; "virtualBlockRefInclude"?: string | null; };
+-export type SetEditorRequestInput = { "allowHTMLBLockScript"?: boolean | null; "allowSVGScript"?: boolean | null; "assetOpen"?: SettingAssetOpenInput | null; "autoCloseRefBrackets"?: boolean | null; "autoDirection"?: boolean | null; "backlinkBlockSort"?: number | null; "backlinkContainChildren"?: boolean | null; "backlinkExpandCount"?: number | null; "backlinkGlobalSort"?: number | null; "backlinkHideReference"?: boolean | null; "backlinkMentionExclude"?: string | null; "backlinkShowBottom"?: boolean | null; "backlinkSort"?: number | null; "backmentionExpandCount"?: number | null; "backmentionSort"?: number | null; "blockGutterMode"?: boolean | null; "blockRefDynamicAnchorTextMaxLen"?: number | null; "checkBlockRef"?: boolean | null; "codeFontFamilies"?: Array<SettingEditorFontInput | null> | null; "codeLigatures"?: boolean | null; "codeLineWrap"?: boolean | null; "codeSyntaxHighlightLineNum"?: boolean | null; "codeTabSpaces"?: number | null; "cursorSurroundingLines"?: number | null; "databaseAttrClickMode"?: number | null; "databaseAttrHideEmpty"?: boolean | null; "databaseAttrLayout"?: number | null; "databaseAttrShow"?: boolean | null; "databaseAttrUseTabs"?: boolean | null; "databaseAttrViewMode"?: number | null; "databaseShowIcon"?: boolean | null; "databaseShowRelationIcon"?: boolean | null; "displayBookmarkIcon"?: boolean | null; "displayImgAlt"?: boolean | null; "displayImgName"?: boolean | null; "displayImgTitleAbove"?: boolean | null; "displayNetImgMark"?: boolean | null; "dragHTMLFileToIframe"?: boolean | null; "dynamicLoadBlocks"?: number | null; "embedBlockBreadcrumb"?: boolean | null; "embedBlockBreadcrumbParentPath"?: boolean | null; "emoji"?: Array<string> | null; "floatWindowDelay"?: number | null; "floatWindowMode"?: number | null; "fontFamilies"?: Array<SettingEditorFontInput | null> | null; "fontFamily"?: string | null; "fontFamilyDisplay"?: string | null; "fontSize"?: number | null; "fontSizeScrollZoom"?: boolean | null; "fontWeight"?: number | null; "fullWidth"?: boolean | null; "generateHistoryInterval"?: number | null; "globalBreadcrumb"?: boolean | null; "hashTagSearch"?: boolean | null; "headingEmbedMode"?: number | null; "headingNumber"?: boolean | null; "headingNumberFormat"?: string | null; "hideBreadcrumbIcons"?: boolean | null; "historyRetentionDays"?: number | null; "justify"?: boolean | null; "katexMacros"?: string | null; "keepLoadedContent"?: boolean | null; "listItemDotNumberClickFocus"?: boolean | null; "listLogicalOutdent"?: boolean | null; "localFileOpenConfirmation"?: "all" | "risky-or-unknown"; "markdown"?: SettingMarkdownInput | null; "mathDelimiterCompatibility"?: boolean | null; "mindmapDefaultNodeShape"?: string | null; "onlySearchForDoc"?: boolean | null; "pageScrollButtons"?: boolean | null; "pasteURLAutoConvert"?: boolean | null; "plantUMLServePath"?: string | null; "readOnly"?: boolean | null; "rtl"?: boolean | null; "spellcheck"?: boolean | null; "spellcheckLanguages"?: Array<string> | null; "virtualBlockRef"?: boolean | null; "virtualBlockRefExclude"?: string | null; "virtualBlockRefInclude"?: string | null; };
++export type SetEditorRequestInput = { "allowHTMLBLockScript"?: boolean | null; "allowSVGScript"?: boolean | null; "assetOpen"?: SettingAssetOpenInput | null; "autoCloseRefBrackets"?: boolean | null; "autoDirection"?: boolean | null; "backlinkBlockSort"?: number | null; "backlinkContainChildren"?: boolean | null; "backlinkExpandCount"?: number | null; "backlinkGlobalSort"?: number | null; "backlinkHideReference"?: boolean | null; "backlinkMentionExclude"?: string | null; "backlinkShowBottom"?: boolean | null; "backlinkSort"?: number | null; "backmentionExpandCount"?: number | null; "backmentionSort"?: number | null; "blockGutterMode"?: boolean | null; "blockRefDynamicAnchorTextMaxLen"?: number | null; "checkBlockRef"?: boolean | null; "codeFontFamilies"?: Array<SettingEditorFontInput | null> | null; "codeLigatures"?: boolean | null; "codeLineWrap"?: boolean | null; "codeSyntaxHighlightLineNum"?: boolean | null; "codeTabSpaces"?: number | null; "contentPrefetch"?: boolean | null; "cursorSurroundingLines"?: number | null; "databaseAttrClickMode"?: number | null; "databaseAttrHideEmpty"?: boolean | null; "databaseAttrLayout"?: number | null; "databaseAttrShow"?: boolean | null; "databaseAttrUseTabs"?: boolean | null; "databaseAttrViewMode"?: number | null; "databaseShowIcon"?: boolean | null; "databaseShowRelationIcon"?: boolean | null; "displayBookmarkIcon"?: boolean | null; "displayImgAlt"?: boolean | null; "displayImgName"?: boolean | null; "displayImgTitleAbove"?: boolean | null; "displayNetImgMark"?: boolean | null; "dragHTMLFileToIframe"?: boolean | null; "dynamicLoadBlocks"?: number | null; "embedBlockBreadcrumb"?: boolean | null; "embedBlockBreadcrumbParentPath"?: boolean | null; "emoji"?: Array<string> | null; "floatWindowDelay"?: number | null; "floatWindowMode"?: number | null; "fontFamilies"?: Array<SettingEditorFontInput | null> | null; "fontFamily"?: string | null; "fontFamilyDisplay"?: string | null; "fontSize"?: number | null; "fontSizeScrollZoom"?: boolean | null; "fontWeight"?: number | null; "fullWidth"?: boolean | null; "generateHistoryInterval"?: number | null; "globalBreadcrumb"?: boolean | null; "hashTagSearch"?: boolean | null; "headingEmbedMode"?: number | null; "headingNumber"?: boolean | null; "headingNumberFormat"?: string | null; "hideBreadcrumbIcons"?: boolean | null; "historyRetentionDays"?: number | null; "justify"?: boolean | null; "katexMacros"?: string | null; "keepLoadedContent"?: boolean | null; "listItemDotNumberClickFocus"?: boolean | null; "listLogicalOutdent"?: boolean | null; "localFileOpenConfirmation"?: "all" | "risky-or-unknown"; "markdown"?: SettingMarkdownInput | null; "mathDelimiterCompatibility"?: boolean | null; "mindmapDefaultNodeShape"?: string | null; "onlySearchForDoc"?: boolean | null; "pageScrollButtons"?: boolean | null; "pasteURLAutoConvert"?: boolean | null; "plantUMLServePath"?: string | null; "readOnly"?: boolean | null; "rtl"?: boolean | null; "spellcheck"?: boolean | null; "spellcheckLanguages"?: Array<string> | null; "virtualBlockRef"?: boolean | null; "virtualBlockRefExclude"?: string | null; "virtualBlockRefInclude"?: string | null; };
  
  export type SetEntryVisibilityRequestInput = { "active"?: string | null; "profiles"?: Array<SettingEntryVisibilityProfileInput | null> | null; "version"?: number | null; };
  
-@@ -2300,13 +2300,13 @@ export type SettingEditing = { "maxCompletionTokens": number; "maxHistoryMessage
+@@ -2686,13 +2686,13 @@ export type SettingEditing = { "builtinDefault": SettingBuiltinAIDefault | null;
  
- export type SettingEditingInput = { "maxCompletionTokens"?: number | null; "maxHistoryMessages"?: number | null; "modelId"?: string | null; "reasoningEffort"?: string | null; "temperature"?: number | null; };
+ export type SettingEditingInput = { "builtinDefault"?: SettingBuiltinAIDefaultInput | null; "maxCompletionTokens"?: number | null; "maxHistoryMessages"?: number | null; "modelId"?: string | null; "reasoningEffort"?: string | null; "temperature"?: number | null; };
  
--export type SettingEditor = { "allowHTMLBLockScript": boolean; "allowSVGScript": boolean; "assetOpen": SettingAssetOpen | null; "autoCloseRefBrackets": boolean; "autoDirection": boolean; "backlinkBlockSort": number; "backlinkContainChildren": boolean; "backlinkExpandCount": number; "backlinkGlobalSort": number; "backlinkHideReference": boolean; "backlinkMentionExclude": string; "backlinkShowBottom": boolean; "backlinkSort": number | null; "backmentionExpandCount": number; "backmentionSort": number | null; "blockGutterMode": boolean; "blockRefDynamicAnchorTextMaxLen": number; "checkBlockRef": boolean | null; "codeFontFamilies": Array<SettingEditorFont | null> | null; "codeLigatures": boolean; "codeLineWrap": boolean; "codeSyntaxHighlightLineNum": boolean; "codeTabSpaces": number; "cursorSurroundingLines": number; "databaseAttrClickMode": number; "databaseAttrHideEmpty": boolean; "databaseAttrLayout": number | null; "databaseAttrShow": boolean | null; "databaseAttrUseTabs": boolean | null; "databaseAttrViewMode": number; "databaseShowIcon": boolean | null; "databaseShowRelationIcon": boolean | null; "displayBookmarkIcon": boolean; "displayImgAlt": boolean; "displayImgName": boolean; "displayNetImgMark": boolean; "dragHTMLFileToIframe": boolean; "dynamicLoadBlocks": number; "embedBlockBreadcrumb": boolean; "embedBlockBreadcrumbParentPath": boolean | null; "emoji": Array<string> | null; "floatWindowDelay": number | null; "floatWindowMode": number; "fontFamilies": Array<SettingEditorFont | null> | null; "fontFamily": string; "fontFamilyDisplay": string; "fontSize": number; "fontSizeScrollZoom": boolean; "fontWeight": number; "fullWidth": boolean; "generateHistoryInterval": number; "globalBreadcrumb": boolean; "hashTagSearch": boolean | null; "headingEmbedMode": number; "headingNumber": boolean; "headingNumberFormat": string; "hideBreadcrumbIcons": boolean; "historyRetentionDays": number; "justify": boolean; "katexMacros": string; "keepLoadedContent": boolean; "listItemDotNumberClickFocus": boolean; "listLogicalOutdent": boolean; "markdown": SettingMarkdown | null; "mathDelimiterCompatibility": boolean | null; "onlySearchForDoc": boolean; "pageScrollButtons": boolean; "pasteURLAutoConvert": boolean; "plantUMLServePath": string; "readOnly": boolean; "rtl": boolean; "spellcheck": boolean; "spellcheckLanguages": Array<string> | null; "virtualBlockRef": boolean; "virtualBlockRefExclude": string; "virtualBlockRefInclude": string; };
-+export type SettingEditor = { "allowHTMLBLockScript": boolean; "allowSVGScript": boolean; "assetOpen": SettingAssetOpen | null; "autoCloseRefBrackets": boolean; "autoDirection": boolean; "backlinkBlockSort": number; "backlinkContainChildren": boolean; "backlinkExpandCount": number; "backlinkGlobalSort": number; "backlinkHideReference": boolean; "backlinkMentionExclude": string; "backlinkShowBottom": boolean; "backlinkSort": number | null; "backmentionExpandCount": number; "backmentionSort": number | null; "blockGutterMode": boolean; "blockRefDynamicAnchorTextMaxLen": number; "checkBlockRef": boolean | null; "codeFontFamilies": Array<SettingEditorFont | null> | null; "codeLigatures": boolean; "codeLineWrap": boolean; "codeSyntaxHighlightLineNum": boolean; "codeTabSpaces": number; "contentPrefetch": boolean; "cursorSurroundingLines": number; "databaseAttrClickMode": number; "databaseAttrHideEmpty": boolean; "databaseAttrLayout": number | null; "databaseAttrShow": boolean | null; "databaseAttrUseTabs": boolean | null; "databaseAttrViewMode": number; "databaseShowIcon": boolean | null; "databaseShowRelationIcon": boolean | null; "displayBookmarkIcon": boolean; "displayImgAlt": boolean; "displayImgName": boolean; "displayNetImgMark": boolean; "dragHTMLFileToIframe": boolean; "dynamicLoadBlocks": number; "embedBlockBreadcrumb": boolean; "embedBlockBreadcrumbParentPath": boolean | null; "emoji": Array<string> | null; "floatWindowDelay": number | null; "floatWindowMode": number; "fontFamilies": Array<SettingEditorFont | null> | null; "fontFamily": string; "fontFamilyDisplay": string; "fontSize": number; "fontSizeScrollZoom": boolean; "fontWeight": number; "fullWidth": boolean; "generateHistoryInterval": number; "globalBreadcrumb": boolean; "hashTagSearch": boolean | null; "headingEmbedMode": number; "headingNumber": boolean; "headingNumberFormat": string; "hideBreadcrumbIcons": boolean; "historyRetentionDays": number; "justify": boolean; "katexMacros": string; "keepLoadedContent": boolean; "listItemDotNumberClickFocus": boolean; "listLogicalOutdent": boolean; "markdown": SettingMarkdown | null; "mathDelimiterCompatibility": boolean | null; "onlySearchForDoc": boolean; "pageScrollButtons": boolean; "pasteURLAutoConvert": boolean; "plantUMLServePath": string; "readOnly": boolean; "rtl": boolean; "spellcheck": boolean; "spellcheckLanguages": Array<string> | null; "virtualBlockRef": boolean; "virtualBlockRefExclude": string; "virtualBlockRefInclude": string; };
+-export type SettingEditor = { "allowHTMLBLockScript": boolean; "allowSVGScript": boolean; "assetOpen": SettingAssetOpen | null; "autoCloseRefBrackets": boolean; "autoDirection": boolean; "backlinkBlockSort": number; "backlinkContainChildren": boolean; "backlinkExpandCount": number; "backlinkGlobalSort": number; "backlinkHideReference": boolean; "backlinkMentionExclude": string; "backlinkShowBottom": boolean; "backlinkSort": number | null; "backmentionExpandCount": number; "backmentionSort": number | null; "blockGutterMode": boolean; "blockRefDynamicAnchorTextMaxLen": number; "checkBlockRef": boolean | null; "codeFontFamilies": Array<SettingEditorFont | null> | null; "codeLigatures": boolean; "codeLineWrap": boolean; "codeSyntaxHighlightLineNum": boolean; "codeTabSpaces": number; "cursorSurroundingLines": number; "databaseAttrClickMode": number; "databaseAttrHideEmpty": boolean; "databaseAttrLayout": number | null; "databaseAttrShow": boolean | null; "databaseAttrUseTabs": boolean | null; "databaseAttrViewMode": number; "databaseShowIcon": boolean | null; "databaseShowRelationIcon": boolean | null; "displayBookmarkIcon": boolean; "displayImgAlt": boolean; "displayImgName": boolean; "displayImgTitleAbove": boolean; "displayNetImgMark": boolean; "dragHTMLFileToIframe": boolean; "dynamicLoadBlocks": number; "embedBlockBreadcrumb": boolean; "embedBlockBreadcrumbParentPath": boolean | null; "emoji": Array<string> | null; "floatWindowDelay": number | null; "floatWindowMode": number; "fontFamilies": Array<SettingEditorFont | null> | null; "fontFamily": string; "fontFamilyDisplay": string; "fontSize": number; "fontSizeScrollZoom": boolean; "fontWeight": number; "fullWidth": boolean; "generateHistoryInterval": number; "globalBreadcrumb": boolean; "hashTagSearch": boolean | null; "headingEmbedMode": number; "headingNumber": boolean; "headingNumberFormat": string; "hideBreadcrumbIcons": boolean; "historyRetentionDays": number; "justify": boolean; "katexMacros": string; "keepLoadedContent": boolean; "listItemDotNumberClickFocus": boolean; "listLogicalOutdent": boolean; "localFileOpenConfirmation": "all" | "risky-or-unknown"; "markdown": SettingMarkdown | null; "mathDelimiterCompatibility": boolean | null; "mindmapDefaultNodeShape": string; "onlySearchForDoc": boolean; "pageScrollButtons": boolean; "pasteURLAutoConvert": boolean; "plantUMLServePath": string; "readOnly": boolean; "rtl": boolean; "spellcheck": boolean; "spellcheckLanguages": Array<string> | null; "virtualBlockRef": boolean; "virtualBlockRefExclude": string; "virtualBlockRefInclude": string; };
++export type SettingEditor = { "allowHTMLBLockScript": boolean; "allowSVGScript": boolean; "assetOpen": SettingAssetOpen | null; "autoCloseRefBrackets": boolean; "autoDirection": boolean; "backlinkBlockSort": number; "backlinkContainChildren": boolean; "backlinkExpandCount": number; "backlinkGlobalSort": number; "backlinkHideReference": boolean; "backlinkMentionExclude": string; "backlinkShowBottom": boolean; "backlinkSort": number | null; "backmentionExpandCount": number; "backmentionSort": number | null; "blockGutterMode": boolean; "blockRefDynamicAnchorTextMaxLen": number; "checkBlockRef": boolean | null; "codeFontFamilies": Array<SettingEditorFont | null> | null; "codeLigatures": boolean; "codeLineWrap": boolean; "codeSyntaxHighlightLineNum": boolean; "codeTabSpaces": number; "contentPrefetch": boolean; "cursorSurroundingLines": number; "databaseAttrClickMode": number; "databaseAttrHideEmpty": boolean; "databaseAttrLayout": number | null; "databaseAttrShow": boolean | null; "databaseAttrUseTabs": boolean | null; "databaseAttrViewMode": number; "databaseShowIcon": boolean | null; "databaseShowRelationIcon": boolean | null; "displayBookmarkIcon": boolean; "displayImgAlt": boolean; "displayImgName": boolean; "displayImgTitleAbove": boolean; "displayNetImgMark": boolean; "dragHTMLFileToIframe": boolean; "dynamicLoadBlocks": number; "embedBlockBreadcrumb": boolean; "embedBlockBreadcrumbParentPath": boolean | null; "emoji": Array<string> | null; "floatWindowDelay": number | null; "floatWindowMode": number; "fontFamilies": Array<SettingEditorFont | null> | null; "fontFamily": string; "fontFamilyDisplay": string; "fontSize": number; "fontSizeScrollZoom": boolean; "fontWeight": number; "fullWidth": boolean; "generateHistoryInterval": number; "globalBreadcrumb": boolean; "hashTagSearch": boolean | null; "headingEmbedMode": number; "headingNumber": boolean; "headingNumberFormat": string; "hideBreadcrumbIcons": boolean; "historyRetentionDays": number; "justify": boolean; "katexMacros": string; "keepLoadedContent": boolean; "listItemDotNumberClickFocus": boolean; "listLogicalOutdent": boolean; "localFileOpenConfirmation": "all" | "risky-or-unknown"; "markdown": SettingMarkdown | null; "mathDelimiterCompatibility": boolean | null; "mindmapDefaultNodeShape": string; "onlySearchForDoc": boolean; "pageScrollButtons": boolean; "pasteURLAutoConvert": boolean; "plantUMLServePath": string; "readOnly": boolean; "rtl": boolean; "spellcheck": boolean; "spellcheckLanguages": Array<string> | null; "virtualBlockRef": boolean; "virtualBlockRefExclude": string; "virtualBlockRefInclude": string; };
  
  export type SettingEditorFont = { "displayName": string; "family": string; "weight": number; };
  
  export type SettingEditorFontInput = { "displayName"?: string | null; "family"?: string | null; "weight"?: number | null; };
  
--export type SettingEditorInput = { "allowHTMLBLockScript"?: boolean | null; "allowSVGScript"?: boolean | null; "assetOpen"?: SettingAssetOpenInput | null; "autoCloseRefBrackets"?: boolean | null; "autoDirection"?: boolean | null; "backlinkBlockSort"?: number | null; "backlinkContainChildren"?: boolean | null; "backlinkExpandCount"?: number | null; "backlinkGlobalSort"?: number | null; "backlinkHideReference"?: boolean | null; "backlinkMentionExclude"?: string | null; "backlinkShowBottom"?: boolean | null; "backlinkSort"?: number | null; "backmentionExpandCount"?: number | null; "backmentionSort"?: number | null; "blockGutterMode"?: boolean | null; "blockRefDynamicAnchorTextMaxLen"?: number | null; "checkBlockRef"?: boolean | null; "codeFontFamilies"?: Array<SettingEditorFontInput | null> | null; "codeLigatures"?: boolean | null; "codeLineWrap"?: boolean | null; "codeSyntaxHighlightLineNum"?: boolean | null; "codeTabSpaces"?: number | null; "cursorSurroundingLines"?: number | null; "databaseAttrClickMode"?: number | null; "databaseAttrHideEmpty"?: boolean | null; "databaseAttrLayout"?: number | null; "databaseAttrShow"?: boolean | null; "databaseAttrUseTabs"?: boolean | null; "databaseAttrViewMode"?: number | null; "databaseShowIcon"?: boolean | null; "databaseShowRelationIcon"?: boolean | null; "displayBookmarkIcon"?: boolean | null; "displayImgAlt"?: boolean | null; "displayImgName"?: boolean | null; "displayNetImgMark"?: boolean | null; "dragHTMLFileToIframe"?: boolean | null; "dynamicLoadBlocks"?: number | null; "embedBlockBreadcrumb"?: boolean | null; "embedBlockBreadcrumbParentPath"?: boolean | null; "emoji"?: Array<string> | null; "floatWindowDelay"?: number | null; "floatWindowMode"?: number | null; "fontFamilies"?: Array<SettingEditorFontInput | null> | null; "fontFamily"?: string | null; "fontFamilyDisplay"?: string | null; "fontSize"?: number | null; "fontSizeScrollZoom"?: boolean | null; "fontWeight"?: number | null; "fullWidth"?: boolean | null; "generateHistoryInterval"?: number | null; "globalBreadcrumb"?: boolean | null; "hashTagSearch"?: boolean | null; "headingEmbedMode"?: number | null; "headingNumber"?: boolean | null; "headingNumberFormat"?: string | null; "hideBreadcrumbIcons"?: boolean | null; "historyRetentionDays"?: number | null; "justify"?: boolean | null; "katexMacros"?: string | null; "keepLoadedContent"?: boolean | null; "listItemDotNumberClickFocus"?: boolean | null; "listLogicalOutdent"?: boolean | null; "markdown"?: SettingMarkdownInput | null; "mathDelimiterCompatibility"?: boolean | null; "onlySearchForDoc"?: boolean | null; "pageScrollButtons"?: boolean | null; "pasteURLAutoConvert"?: boolean | null; "plantUMLServePath"?: string | null; "readOnly"?: boolean | null; "rtl"?: boolean | null; "spellcheck"?: boolean | null; "spellcheckLanguages"?: Array<string> | null; "virtualBlockRef"?: boolean | null; "virtualBlockRefExclude"?: string | null; "virtualBlockRefInclude"?: string | null; };
-+export type SettingEditorInput = { "allowHTMLBLockScript"?: boolean | null; "allowSVGScript"?: boolean | null; "assetOpen"?: SettingAssetOpenInput | null; "autoCloseRefBrackets"?: boolean | null; "autoDirection"?: boolean | null; "backlinkBlockSort"?: number | null; "backlinkContainChildren"?: boolean | null; "backlinkExpandCount"?: number | null; "backlinkGlobalSort"?: number | null; "backlinkHideReference"?: boolean | null; "backlinkMentionExclude"?: string | null; "backlinkShowBottom"?: boolean | null; "backlinkSort"?: number | null; "backmentionExpandCount"?: number | null; "backmentionSort"?: number | null; "blockGutterMode"?: boolean | null; "blockRefDynamicAnchorTextMaxLen"?: number | null; "checkBlockRef"?: boolean | null; "codeFontFamilies"?: Array<SettingEditorFontInput | null> | null; "codeLigatures"?: boolean | null; "codeLineWrap"?: boolean | null; "codeSyntaxHighlightLineNum"?: boolean | null; "codeTabSpaces"?: number | null; "contentPrefetch"?: boolean | null; "cursorSurroundingLines"?: number | null; "databaseAttrClickMode"?: number | null; "databaseAttrHideEmpty"?: boolean | null; "databaseAttrLayout"?: number | null; "databaseAttrShow"?: boolean | null; "databaseAttrUseTabs"?: boolean | null; "databaseAttrViewMode"?: number | null; "databaseShowIcon"?: boolean | null; "databaseShowRelationIcon"?: boolean | null; "displayBookmarkIcon"?: boolean | null; "displayImgAlt"?: boolean | null; "displayImgName"?: boolean | null; "displayNetImgMark"?: boolean | null; "dragHTMLFileToIframe"?: boolean | null; "dynamicLoadBlocks"?: number | null; "embedBlockBreadcrumb"?: boolean | null; "embedBlockBreadcrumbParentPath"?: boolean | null; "emoji"?: Array<string> | null; "floatWindowDelay"?: number | null; "floatWindowMode"?: number | null; "fontFamilies"?: Array<SettingEditorFontInput | null> | null; "fontFamily"?: string | null; "fontFamilyDisplay"?: string | null; "fontSize"?: number | null; "fontSizeScrollZoom"?: boolean | null; "fontWeight"?: number | null; "fullWidth"?: boolean | null; "generateHistoryInterval"?: number | null; "globalBreadcrumb"?: boolean | null; "hashTagSearch"?: boolean | null; "headingEmbedMode"?: number | null; "headingNumber"?: boolean | null; "headingNumberFormat"?: string | null; "hideBreadcrumbIcons"?: boolean | null; "historyRetentionDays"?: number | null; "justify"?: boolean | null; "katexMacros"?: string | null; "keepLoadedContent"?: boolean | null; "listItemDotNumberClickFocus"?: boolean | null; "listLogicalOutdent"?: boolean | null; "markdown"?: SettingMarkdownInput | null; "mathDelimiterCompatibility"?: boolean | null; "onlySearchForDoc"?: boolean | null; "pageScrollButtons"?: boolean | null; "pasteURLAutoConvert"?: boolean | null; "plantUMLServePath"?: string | null; "readOnly"?: boolean | null; "rtl"?: boolean | null; "spellcheck"?: boolean | null; "spellcheckLanguages"?: Array<string> | null; "virtualBlockRef"?: boolean | null; "virtualBlockRefExclude"?: string | null; "virtualBlockRefInclude"?: string | null; };
+-export type SettingEditorInput = { "allowHTMLBLockScript"?: boolean | null; "allowSVGScript"?: boolean | null; "assetOpen"?: SettingAssetOpenInput | null; "autoCloseRefBrackets"?: boolean | null; "autoDirection"?: boolean | null; "backlinkBlockSort"?: number | null; "backlinkContainChildren"?: boolean | null; "backlinkExpandCount"?: number | null; "backlinkGlobalSort"?: number | null; "backlinkHideReference"?: boolean | null; "backlinkMentionExclude"?: string | null; "backlinkShowBottom"?: boolean | null; "backlinkSort"?: number | null; "backmentionExpandCount"?: number | null; "backmentionSort"?: number | null; "blockGutterMode"?: boolean | null; "blockRefDynamicAnchorTextMaxLen"?: number | null; "checkBlockRef"?: boolean | null; "codeFontFamilies"?: Array<SettingEditorFontInput | null> | null; "codeLigatures"?: boolean | null; "codeLineWrap"?: boolean | null; "codeSyntaxHighlightLineNum"?: boolean | null; "codeTabSpaces"?: number | null; "cursorSurroundingLines"?: number | null; "databaseAttrClickMode"?: number | null; "databaseAttrHideEmpty"?: boolean | null; "databaseAttrLayout"?: number | null; "databaseAttrShow"?: boolean | null; "databaseAttrUseTabs"?: boolean | null; "databaseAttrViewMode"?: number | null; "databaseShowIcon"?: boolean | null; "databaseShowRelationIcon"?: boolean | null; "displayBookmarkIcon"?: boolean | null; "displayImgAlt"?: boolean | null; "displayImgName"?: boolean | null; "displayImgTitleAbove"?: boolean | null; "displayNetImgMark"?: boolean | null; "dragHTMLFileToIframe"?: boolean | null; "dynamicLoadBlocks"?: number | null; "embedBlockBreadcrumb"?: boolean | null; "embedBlockBreadcrumbParentPath"?: boolean | null; "emoji"?: Array<string> | null; "floatWindowDelay"?: number | null; "floatWindowMode"?: number | null; "fontFamilies"?: Array<SettingEditorFontInput | null> | null; "fontFamily"?: string | null; "fontFamilyDisplay"?: string | null; "fontSize"?: number | null; "fontSizeScrollZoom"?: boolean | null; "fontWeight"?: number | null; "fullWidth"?: boolean | null; "generateHistoryInterval"?: number | null; "globalBreadcrumb"?: boolean | null; "hashTagSearch"?: boolean | null; "headingEmbedMode"?: number | null; "headingNumber"?: boolean | null; "headingNumberFormat"?: string | null; "hideBreadcrumbIcons"?: boolean | null; "historyRetentionDays"?: number | null; "justify"?: boolean | null; "katexMacros"?: string | null; "keepLoadedContent"?: boolean | null; "listItemDotNumberClickFocus"?: boolean | null; "listLogicalOutdent"?: boolean | null; "localFileOpenConfirmation"?: "all" | "risky-or-unknown"; "markdown"?: SettingMarkdownInput | null; "mathDelimiterCompatibility"?: boolean | null; "mindmapDefaultNodeShape"?: string | null; "onlySearchForDoc"?: boolean | null; "pageScrollButtons"?: boolean | null; "pasteURLAutoConvert"?: boolean | null; "plantUMLServePath"?: string | null; "readOnly"?: boolean | null; "rtl"?: boolean | null; "spellcheck"?: boolean | null; "spellcheckLanguages"?: Array<string> | null; "virtualBlockRef"?: boolean | null; "virtualBlockRefExclude"?: string | null; "virtualBlockRefInclude"?: string | null; };
++export type SettingEditorInput = { "allowHTMLBLockScript"?: boolean | null; "allowSVGScript"?: boolean | null; "assetOpen"?: SettingAssetOpenInput | null; "autoCloseRefBrackets"?: boolean | null; "autoDirection"?: boolean | null; "backlinkBlockSort"?: number | null; "backlinkContainChildren"?: boolean | null; "backlinkExpandCount"?: number | null; "backlinkGlobalSort"?: number | null; "backlinkHideReference"?: boolean | null; "backlinkMentionExclude"?: string | null; "backlinkShowBottom"?: boolean | null; "backlinkSort"?: number | null; "backmentionExpandCount"?: number | null; "backmentionSort"?: number | null; "blockGutterMode"?: boolean | null; "blockRefDynamicAnchorTextMaxLen"?: number | null; "checkBlockRef"?: boolean | null; "codeFontFamilies"?: Array<SettingEditorFontInput | null> | null; "codeLigatures"?: boolean | null; "codeLineWrap"?: boolean | null; "codeSyntaxHighlightLineNum"?: boolean | null; "codeTabSpaces"?: number | null; "contentPrefetch"?: boolean | null; "cursorSurroundingLines"?: number | null; "databaseAttrClickMode"?: number | null; "databaseAttrHideEmpty"?: boolean | null; "databaseAttrLayout"?: number | null; "databaseAttrShow"?: boolean | null; "databaseAttrUseTabs"?: boolean | null; "databaseAttrViewMode"?: number | null; "databaseShowIcon"?: boolean | null; "databaseShowRelationIcon"?: boolean | null; "displayBookmarkIcon"?: boolean | null; "displayImgAlt"?: boolean | null; "displayImgName"?: boolean | null; "displayImgTitleAbove"?: boolean | null; "displayNetImgMark"?: boolean | null; "dragHTMLFileToIframe"?: boolean | null; "dynamicLoadBlocks"?: number | null; "embedBlockBreadcrumb"?: boolean | null; "embedBlockBreadcrumbParentPath"?: boolean | null; "emoji"?: Array<string> | null; "floatWindowDelay"?: number | null; "floatWindowMode"?: number | null; "fontFamilies"?: Array<SettingEditorFontInput | null> | null; "fontFamily"?: string | null; "fontFamilyDisplay"?: string | null; "fontSize"?: number | null; "fontSizeScrollZoom"?: boolean | null; "fontWeight"?: number | null; "fullWidth"?: boolean | null; "generateHistoryInterval"?: number | null; "globalBreadcrumb"?: boolean | null; "hashTagSearch"?: boolean | null; "headingEmbedMode"?: number | null; "headingNumber"?: boolean | null; "headingNumberFormat"?: string | null; "hideBreadcrumbIcons"?: boolean | null; "historyRetentionDays"?: number | null; "justify"?: boolean | null; "katexMacros"?: string | null; "keepLoadedContent"?: boolean | null; "listItemDotNumberClickFocus"?: boolean | null; "listLogicalOutdent"?: boolean | null; "localFileOpenConfirmation"?: "all" | "risky-or-unknown"; "markdown"?: SettingMarkdownInput | null; "mathDelimiterCompatibility"?: boolean | null; "mindmapDefaultNodeShape"?: string | null; "onlySearchForDoc"?: boolean | null; "pageScrollButtons"?: boolean | null; "pasteURLAutoConvert"?: boolean | null; "plantUMLServePath"?: string | null; "readOnly"?: boolean | null; "rtl"?: boolean | null; "spellcheck"?: boolean | null; "spellcheckLanguages"?: Array<string> | null; "virtualBlockRef"?: boolean | null; "virtualBlockRefExclude"?: string | null; "virtualBlockRefInclude"?: string | null; };
  
  export type SettingEmbedding = { "apiKey": string; "baseURL": string; "batchSize": number; "concurrency": number; "dimensions": number; "enabled": boolean; "id": string; "name": string; "timeout": number; };
  

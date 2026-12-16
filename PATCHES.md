@@ -21,7 +21,7 @@ Docker 镜像的版本身份由「上游 tag + 全局补丁修订号」组成，
 
 ### 单一来源：`PATCH_REVISION`
 
-仓库根 `PATCH_REVISION` 是唯一来源：纯文本十进制正整数（当前 `6`），**全局单调、跨上游不重置**。
+仓库根 `PATCH_REVISION` 是唯一来源：纯文本十进制正整数，**全局单调、跨上游不重置**。
 例如上游到 v3.8.11 时 N 若为 7，镜像 tag 是 `v3.8.11-p7`，不会回到 p1。
 
 - `release-docker` / `watch-upstream` 的 `patch_revision` 输入仅为向后兼容：留空即使用文件，填写则必须与文件相等，否则拒绝。
@@ -72,8 +72,8 @@ docker 镜像的构建入口仍是 `watch-upstream` → `release-docker`。
 | `patches/siyuan/mock-vip-user.patch` | 模拟付费用户（解锁功能） | docker | 上游自带 |
 | `patches/siyuan/docker-build.patch` | Docker 构建适配 | docker | 上游自带，本 fork 追加 ONNX 源回退，见下 |
 | **`patches/siyuan/math-renderer-registry.patch`** | **数学渲染器注册表：允许插件在 KaTeX 之前认领公式节点** | **docker（已接）** | **本 fork 新增，见下** |
-| **`patches/siyuan/content-prefetch.patch`** | **可选的块边界内容预取与同源图片预取** | **docker** | **默认关闭，见下；已重基线到 v3.8.12** |
-| **`patches/siyuan/startup-slow-loading.patch`** | **慢启动诊断：页面资源阶段独立 120 秒预算，业务阶段仍 30 秒** | **docker** | **本 fork 新增，见下** |
+| **`patches/siyuan/content-prefetch.patch`** | **可选的块边界内容预取与同源图片预取** | **Docker、Windows** | **默认关闭，见下；已重基线到 v3.9.0** |
+| **`patches/siyuan/startup-slow-loading.patch`** | **慢启动诊断：页面资源阶段独立 120 秒预算，业务阶段仍 30 秒** | **Docker、Windows** | **本 fork 新增，见下** |
 
 > `math-renderer-registry` 与 `content-prefetch` 还会同步更新上游那批「剔除 import + 手工注入依赖表」的
 > 隔离夹具（12 个测试文件），保证打完补丁的源码树 `pnpm test` 无补丁引入的红灯。
@@ -158,7 +158,7 @@ npx esbuild app/src/protyle/render/mathRender.ts --loader:.ts=ts --outfile=/dev/
 
 ### 构建与验证
 
-本补丁当前基于 **v3.8.12**（2026-11-24 重基线），独立于数学渲染器补丁，只接入 docker 镜像构建与 `watch-upstream` 漂移预检。配置字段、UI、多语言和行为回归测试随补丁一起应用。
+本补丁当前基于 **v3.9.0**，可独立于数学渲染器补丁应用。Docker 与 Windows 构建均会应用本补丁，`watch-upstream` 按 Docker 顺序预检。为减少上游在语言包开头新增键造成的冲突，两条预取文案移至 `bazaarUpdateDate` 之后。
 
 v3.8.11 刷新时改动过的冲突点（供下次对照）：22 个语言包在文件首行各新增 `contentPrefetch` /
 `contentPrefetchTip`，上游同版本也在文件头部追加了新键，因此两条键放在上游新增键之前，键集合仍与其余语言一致；
@@ -204,7 +204,7 @@ pnpm run api:check
 
 ### 适用范围与验证
 
-补丁基于 **v3.8.10**，上游 v3.8.11 / v3.8.12 均未改动 `app/src/boot/startupError.ts`，该补丁在这两个版本上都能干净应用，无需重基线。只修改该文件与其单测。只在 docker 链里应用，位于 `content-prefetch.patch` 之后；`watch-upstream` 的预演顺序与 `release-docker` 一致，本补丁位于末尾。
+补丁基于 **v3.9.0**，只修改 `app/src/boot/startupError.ts` 与其单测，保留上游新增的原生窗口关闭回调。Docker、Windows 构建与 `watch-upstream` 均在 `content-prefetch.patch` 之后应用本补丁。
 
 ```bash
 git apply --check /path/to/siyuan-patch/patches/siyuan/startup-slow-loading.patch

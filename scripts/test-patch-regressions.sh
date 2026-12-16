@@ -4,8 +4,8 @@ set -euo pipefail
 
 repo_root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
 # Update both values when rebasing the patch stack to a new upstream release.
-upstream_tag=v3.8.12
-upstream_commit=c901a60323f3ad22867145f16ace0cface627b5a
+upstream_tag=v3.9.0
+upstream_commit=b490d02338e40b2e3b48f92120b0db8f63d99c82
 
 # Leave the checkout available for debugging. On Actions it lives under the
 # ephemeral runner's temp directory, not in the repository checkout.

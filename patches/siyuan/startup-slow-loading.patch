@@ -1,17 +1,17 @@
 diff --git a/app/src/boot/startupError.test.ts b/app/src/boot/startupError.test.ts
-index b559d89..1ec8c90 100644
+index dcef2bf..bc0af07 100644
 --- a/app/src/boot/startupError.test.ts
 +++ b/app/src/boot/startupError.test.ts
-@@ -25,7 +25,7 @@ class ElementStub extends EventTarget {
+@@ -24,7 +24,7 @@ class ElementStub extends EventTarget {
      set innerHTML(_value: string) { assert.fail("diagnostics must be inserted as text"); }
  }
  
--const createPage = () => {
-+const createPage = (timeout = 30000) => {
+-const createPage = (close?: () => void) => {
++const createPage = (close?: () => void, timeout = 30000) => {
      const document = Object.assign(new EventTarget(), {
          body: new ElementStub(), documentElement: new ElementStub("HTML"), hidden: false,
          createElement: (name: string) => new ElementStub(name.toUpperCase()),
-@@ -47,20 +47,40 @@ const createPage = () => {
+@@ -46,20 +46,40 @@ const createPage = (close?: () => void) => {
      };
      let selected = "";
      let reloads = 0;
@@ -49,14 +49,14 @@ index b559d89..1ec8c90 100644
 +    };
      const previous = globalThis.window;
      globalThis.window = target as unknown as Window & typeof globalThis;
--    const startup = installStartupError(globalThis.window, "test-version");
+-    const startup = installStartupError(globalThis.window, "test-version", undefined, close);
 -    return {target, document, startup, find, timers, selected: () => selected, reloads: () => reloads,
-+    const startup = installStartupError(globalThis.window, "test-version", timeout);
++    const startup = installStartupError(globalThis.window, "test-version", timeout, close);
 +    return {target, document, startup, find, timers, advance, selected: () => selected, reloads: () => reloads,
          dispose: () => { startup.dispose(); globalThis.window = previous; }};
  };
  
-@@ -149,6 +169,100 @@ test("background time does not consume a startup deadline", () => {
+@@ -164,6 +184,100 @@ test("background time does not consume a startup deadline", () => {
      } finally { page.dispose(); }
  });
  
@@ -121,7 +121,7 @@ index b559d89..1ec8c90 100644
 +});
 +
 +test("a custom business timeout keeps the page resource floor and the requested deadline", () => {
-+    const page = createPage(5000);
++    const page = createPage(undefined, 5000);
 +    try {
 +        page.advance(5000);
 +        assert.equal(page.document.documentElement.attributes.get("data-startup-state"), "loading");
@@ -158,13 +158,13 @@ index b559d89..1ec8c90 100644
      for (const frontend of ["app", "desktop", "mobile"]) {
          const page = createPage();
 diff --git a/app/src/boot/startupError.ts b/app/src/boot/startupError.ts
-index dd9e71c..e7ecab3 100644
+index f2ac07c..2426fa4 100644
 --- a/app/src/boot/startupError.ts
 +++ b/app/src/boot/startupError.ts
 @@ -61,6 +61,8 @@ export const guardStartup = <T>(callback: (value: T) => unknown) => (value: T) =
  };
  
- export const installStartupError = (target: Window, version: string, timeout = 30000) => {
+ export const installStartupError = (target: Window, version: string, timeout = 30000, closeWindow?: () => void) => {
 +    // 主程序脚本下载可能超过一分钟，页面资源阶段使用更宽的预算；业务阶段仍按 timeout 诊断。
 +    const pageTimeout = Math.max(timeout, 120000);
      const document = target.document;
@@ -178,7 +178,7 @@ index dd9e71c..e7ecab3 100644
  
      const render = () => {
          if (!failure || ready || !document.body) return;
-@@ -158,7 +161,7 @@ export const installStartupError = (target: Window, version: string, timeout = 3
+@@ -167,7 +170,7 @@ export const installStartupError = (target: Window, version: string, timeout = 3
      const armTimeout = () => {
          target.clearTimeout(timer);
          if (!ready && !failure && !document.hidden) {
@@ -187,7 +187,7 @@ index dd9e71c..e7ecab3 100644
          }
      };
      const recordRuntimeError = (error: unknown) => {
-@@ -170,6 +173,7 @@ export const installStartupError = (target: Window, version: string, timeout = 3
+@@ -179,6 +182,7 @@ export const installStartupError = (target: Window, version: string, timeout = 3
      const setStage = (event: CustomEvent<TStartupStage>) => {
          if (!(event.detail in stageKeys)) return;
          stage = event.detail;
@@ -195,7 +195,7 @@ index dd9e71c..e7ecab3 100644
          document.documentElement.setAttribute("data-startup-stage", stage);
          armTimeout();
      };
-@@ -177,6 +181,14 @@ export const installStartupError = (target: Window, version: string, timeout = 3
+@@ -186,6 +190,14 @@ export const installStartupError = (target: Window, version: string, timeout = 3
          language = resolveStartupLanguage([event.detail]);
          render();
      };
@@ -210,7 +210,7 @@ index dd9e71c..e7ecab3 100644
      const onError = (event: ErrorEvent) => {
          if (event.target !== target) {
              const element = event.target as HTMLScriptElement;
-@@ -210,7 +222,7 @@ export const installStartupError = (target: Window, version: string, timeout = 3
+@@ -219,7 +231,7 @@ export const installStartupError = (target: Window, version: string, timeout = 3
          target.removeEventListener("siyuan-startup-language", setLanguage);
          target.removeEventListener("siyuan-startup-error", onFailure);
          target.removeEventListener("siyuan-startup-ready", complete);
@@ -219,7 +219,7 @@ index dd9e71c..e7ecab3 100644
          document.removeEventListener("visibilitychange", armTimeout);
      };
      document.documentElement.setAttribute("data-startup-state", "loading");
-@@ -221,7 +233,7 @@ export const installStartupError = (target: Window, version: string, timeout = 3
+@@ -230,7 +242,7 @@ export const installStartupError = (target: Window, version: string, timeout = 3
      target.addEventListener("siyuan-startup-language", setLanguage);
      target.addEventListener("siyuan-startup-error", onFailure);
      target.addEventListener("siyuan-startup-ready", complete);
